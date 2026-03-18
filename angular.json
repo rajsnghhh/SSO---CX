@@ -68,10 +68,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "sft-warehouse:build:production"
+              "buildTarget": "sft-warehouse-customer:build:production"
             },
             "development": {
-              "buildTarget": "sft-warehouse:build:development"
+              "buildTarget": "sft-warehouse-customer:build:development"
             }
           },
           "defaultConfiguration": "development"

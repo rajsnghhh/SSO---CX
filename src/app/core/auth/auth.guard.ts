@@ -38,3 +38,26 @@ export const mfaGuard: CanActivateFn = () => {
 
   return router.createUrlTree(['/auth/login']);
 };
+
+// ✅  Protects login + all auth pages after verify-company
+// If company cookie missing → must verify company first
+export const companyGuard: CanActivateFn = () => {
+  const store = inject(TokenStorage);
+  const router = inject(Router);
+
+  if (store.getCompany()) return true;
+  return router.createUrlTree(['/auth/verify-company']);
+};
+
+// ✅ NEW — Only for verify-company page itself
+// If company already verified → skip to login
+// If already logged in → skip to dashboard
+export const verifyCompanyGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
+  const store = inject(TokenStorage);
+  const router = inject(Router);
+
+  if (auth.isAuthenticated()) return router.createUrlTree(['/dashboard']);
+  if (store.getCompany()) return router.createUrlTree(['/auth/login']);
+  return true;
+};

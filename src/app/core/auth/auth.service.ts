@@ -13,24 +13,38 @@ export class AuthService {
   private router = inject(Router);
   private refreshTimer: ReturnType<typeof setInterval> | null = null;
 
+  // ─── VERIFY COMPANY ──────────────────────────────────
+  // ✅ NEW — first step before login
+  verifyCompany(company_code: string) {
+    return this.api.post(ENDPOINTS.auth.verifyCompany, {
+      tenant_name: company_code,
+      schema_name: company_code
+    }).pipe(
+      tap((res: any) => {
+        if (!res.is_active) {
+          throw new Error('Company is inactive. Please contact support.');
+        }
+        this.store.setCompany(res); // ✅ store in cookie (30 days)
+      })
+    );
+  }
+
   // ─── LOGIN ───────────────────────────────────────────
+  // ✅ tenant_id added from company cookie
   login(data: { username: string; password: string; remember?: boolean }) {
     this.store.setMode(!!data.remember);
 
+    const company = this.store.getCompany(); // ✅ read from cookie
+
     return this.api.post(ENDPOINTS.auth.login, {
       username: data.username,
-      password: data.password
+      password: data.password,
+      tenant_id: company?.tenant_id ?? null, // ✅ attach tenant_id
     }).pipe(
-      // tap((res: any) => {
-      //   this.storeToken(res);
-      //   this.startRefreshTimer(); // ✅ start only on login
-      // })
       tap((res: any) => {
         if (res.user?.is_mfa_enabled) {
-          // ✅ MFA required — save user temporarily, do NOT store token yet
           this.store.setMfaPendingUser(res.user);
         } else {
-          // ✅ No MFA — store token and start timer as before
           this.storeToken(res);
           this.startRefreshTimer();
         }
@@ -42,9 +56,9 @@ export class AuthService {
   verifyMfa(payload: { user_id: number; otp: string }) {
     return this.api.post(ENDPOINTS.auth.verifyMfa, payload).pipe(
       tap((res: any) => {
-        this.store.clearMfaPendingUser(); // ✅ clear temp MFA user
-        this.storeToken(res);             // ✅ now store real token
-        this.startRefreshTimer();         // ✅ start refresh timer
+        this.store.clearMfaPendingUser();
+        this.storeToken(res);
+        this.startRefreshTimer();
       })
     );
   }
@@ -57,13 +71,10 @@ export class AuthService {
   // ─── REFRESH ─────────────────────────────────────────
   refresh() {
     const refreshToken = this.store.getRefreshToken();
-
-    // ✅ No require() — use rxjs throwError directly
     if (!refreshToken) {
       this.clearSession();
       return throwError(() => new Error('No refresh token'));
     }
-
     return this.api.post(ENDPOINTS.auth.refresh, {
       refresh_token: refreshToken
     }).pipe(
@@ -75,25 +86,17 @@ export class AuthService {
   logout() {
     this.api.post(ENDPOINTS.auth.logout, {}).subscribe({
       next: () => this.clearSession(),
-      error: () => this.clearSession()
+      error: () => this.clearSession(),
     });
   }
 
   // ─── CLEAR SESSION ───────────────────────────────────
+  // ✅ navigates to /auth/login NOT /auth/verify-company
+  // ✅ company cookie untouched — user skips verify-company
   clearSession() {
-    this.store.clear();
+    this.store.clear();           // ✅ does NOT clear company cookie
     this.stopRefreshTimer();
     this.router.navigate(['/auth/login']);
-  }
-
-  // ─── IS AUTHENTICATED ────────────────────────────────
-  isAuthenticated(): boolean {
-    return !!this.store.getToken() && !this.store.isExpired();
-  }
-
-  // ─── GET USER ────────────────────────────────────────
-  getUser() {
-    return this.store.getUser();
   }
 
   // ─── FORGOT PASSWORD ─────────────────────────────────
@@ -101,13 +104,21 @@ export class AuthService {
     return this.api.post(ENDPOINTS.auth.forgotPassword, { email });
   }
 
-  // ─── CHANGE PASSWORD ────────────────────────────────── 
+  // ─── CHANGE PASSWORD ─────────────────────────────────
   changePassword(oldPassword: string, newPassword: string) {
     return this.api.put(ENDPOINTS.auth.changePassword, {
       old_password: oldPassword,
-      new_password: newPassword
+      new_password: newPassword,
     });
   }
+
+  // ─── HELPERS ─────────────────────────────────────────
+  isAuthenticated(): boolean {
+    return !!this.store.getToken() && !this.store.isExpired();
+  }
+
+  getUser() { return this.store.getUser(); }
+  getCompany() { return this.store.getCompany(); }
 
   // ─── TIMER ───────────────────────────────────────────
   private startRefreshTimer() {
@@ -115,7 +126,7 @@ export class AuthService {
     this.refreshTimer = setInterval(() => {
       if (this.isAuthenticated()) {
         this.refresh().subscribe({
-          error: () => this.clearSession() // ✅ logout if refresh fails
+          error: () => this.clearSession()
         });
       }
     }, environment.tokenRefreshInterval);
@@ -129,8 +140,7 @@ export class AuthService {
   }
 
   // ─── STORE TOKEN ─────────────────────────────────────
-  private storeToken(res: any, restartTimer = true) {
-    // ✅ Safe expiry calculation — fallback to 60 min if all else fails
+  private storeToken(res: any) {
     let expMs: number;
     if (res.expires_in) {
       expMs = Date.now() + res.expires_in * 1000;
@@ -138,9 +148,8 @@ export class AuthService {
       const decoded = this.decode(res.access_token);
       expMs = decoded?.exp
         ? decoded.exp * 1000
-        : Date.now() + 3600 * 1000; // ✅ fallback 60 min
+        : Date.now() + 3600 * 1000;
     }
-
     this.store.set(res.access_token, expMs);
     if (res.refresh_token) this.store.setRefreshToken(res.refresh_token);
     if (res.user) this.store.setUser(res.user);
@@ -152,8 +161,6 @@ export class AuthService {
     try {
       const [, payload] = token.split('.');
       return JSON.parse(atob(payload));
-    } catch {
-      return null;
-    }
+    } catch { return null; }
   }
-}
+} 

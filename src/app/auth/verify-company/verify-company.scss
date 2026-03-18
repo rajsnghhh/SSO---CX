@@ -29,3 +29,22 @@
     }
   } 
 }
+
+.input-with-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .customcontrol { flex: 1; }
+
+  button[type="submit"] {
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px;
+    flex-shrink: 0;
+    padding: 0 !important;
+
+    &:disabled { opacity: 0.6; cursor: not-allowed; }
+  }
+} 
+

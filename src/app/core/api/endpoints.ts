@@ -1,5 +1,6 @@
 export const ENDPOINTS = {
   auth: {
+    verifyCompany: 'api/client/auth/verify-company',
     login: 'api/auth/login',
     logout: 'api/auth/logout',
     refresh: 'api/auth/refresh-token',

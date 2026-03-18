@@ -5,6 +5,7 @@ const EXPIRY_KEY = 'auth_expiry';
 const REFRESH_TOKEN_KEY = 'refresh_token';
 const USER_KEY = 'auth_user';
 const MFA_USER_KEY = 'mfa_pending_user';
+const COMPANY_COOKIE = 'company_name';
 
 
 @Injectable({ providedIn: 'root' })
@@ -70,6 +71,38 @@ export class TokenStorage {
     sessionStorage.removeItem(MFA_USER_KEY);
   }
 
+  // ── Company Cookie Methods ────────────────────────────
+  // ✅ called after verify-company success
+  setCompany(data: any) {
+    const value = JSON.stringify({
+      tenant_id:   data.tenant_id,
+      tenant_name: data.tenant_name,
+      is_active:   data.is_active,
+      is_trial:    data.is_trial,
+      is_paid:     data.is_paid,
+    });
+    const expires = new Date();
+    expires.setDate(expires.getDate() + 30);   // ✅ 30 days
+    document.cookie = `${COMPANY_COOKIE}=${encodeURIComponent(value)};expires=${expires.toUTCString()};path=/;SameSite=Lax`;
+  }
+
+  getCompany(): any {
+    const match = document.cookie
+      .split('; ')
+      .find(row => row.startsWith(`${COMPANY_COOKIE}=`));
+    if (!match) return null;
+    try {
+      return JSON.parse(decodeURIComponent(match.split('=')[1]));
+    } catch {
+      return null;
+    }
+  }
+
+  // ✅ only called on "Change Company" click — NOT on logout
+  clearCompany() {
+    document.cookie = `${COMPANY_COOKIE}=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;`;
+  }
+  
   clear() {
     [TOKEN_KEY, EXPIRY_KEY, REFRESH_TOKEN_KEY, USER_KEY].forEach(key => {
       localStorage.removeItem(key);

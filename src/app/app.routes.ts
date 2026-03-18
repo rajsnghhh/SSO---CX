@@ -1,30 +1,44 @@
 import { Routes } from '@angular/router';
-import { authGuard, mfaGuard, publicGuard } from './core/auth/auth.guard';
+import { authGuard, mfaGuard, publicGuard, companyGuard, verifyCompanyGuard } from './core/auth/auth.guard';
 import { MainLayout } from './layout/main-layout/main-layout';
 
 export const routes: Routes = [
-  // Default redirect
-  { path: '', redirectTo: '/auth/login', pathMatch: 'full' },
+  // ── Default redirect to verify-company ───────────── 
+  { path: '', redirectTo: '/auth/verify-company', pathMatch: 'full' },
 
   // ── Public Auth Routes ──────────────────────────────
   {
     path: 'auth',
     children: [
+
+      // ✅ NEW — first step, no companyGuard needed here
+      {
+        path: 'verify-company',
+        canActivate: [verifyCompanyGuard],
+        loadComponent: () =>
+          import('./auth/verify-company/verify-company').then(m => m.VerifyCompany)
+      },
+
+      // ✅ companyGuard added — can't reach login without company
       {
         path: 'login',
-        canActivate: [publicGuard],
+        canActivate: [companyGuard, publicGuard],
         loadComponent: () =>
           import('./auth/login/login').then(m => m.Login)
       },
+
+      // ✅ companyGuard added
       {
         path: 'forgot-password',
-        canActivate: [publicGuard],
+        canActivate: [companyGuard, publicGuard],
         loadComponent: () =>
           import('./auth/forgot-password/forgot-password').then(m => m.ForgotPassword)
       },
+
+      // ✅ companyGuard + mfaGuard both required
       {
         path: 'check-email',
-        canActivate: [mfaGuard],
+        canActivate: [companyGuard, mfaGuard],
         loadComponent: () =>
           import('./auth/check-email/check-email').then(m => m.CheckEmail)
       },
