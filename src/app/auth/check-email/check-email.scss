@@ -1,0 +1,84 @@
+ // ── OTP unique styles ─────────────────────────────────
+ .muted {
+   margin-top: 0.75rem;
+   color: #64748b;
+ }
+
+ .otpbox {
+   width: 210px;
+   margin: 0 auto 35px;
+ }
+
+ .custom_container {
+   text-align: center;
+ }
+
+ .emailsend {
+   font-size: 13px;
+   margin-top: 20px;
+ }
+
+ .otp-inputs {
+   display: flex;
+   justify-content: center;
+   gap: 10px;
+   margin-bottom: 35px;
+ }
+
+ .otp-single {
+   width: 44px !important;
+   height: 52px !important;
+   text-align: center !important;
+   font-size: 20px !important;
+   font-weight: 700 !important;
+   padding: 0 !important;
+   border-radius: 10px !important;
+   border: 2px solid rgb(63 120 208 / 20%) !important;
+   outline: none;
+   transition: border-color 0.2s, box-shadow 0.2s;
+   caret-color: transparent;
+
+   &:focus {
+     border-color: var(--Primary-txt) !important;
+     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12) !important;
+   }
+ }
+
+ .resend-link {
+   color: var(--Primary-txt);
+   cursor: pointer;
+   text-decoration: underline;
+
+   &:hover {
+     opacity: 0.8;
+   }
+ }
+
+ .fromtittle {
+   p {
+     color: #667085;
+     font-family: 'Montserrat', sans-serif;
+     font-weight: 500;
+     font-size: 12px;
+     line-height: 20px;
+     margin: 0 0 30px;
+     text-transform: capitalize;
+     text-align: center;
+   }
+
+   h2 {
+     color: var(--Primary-txt-dark);
+     font-family: 'Montserrat', sans-serif;
+     font-weight: 600;
+     font-size: 22px;
+     margin: 0 0 15px;
+     text-align: center;
+     width: auto;
+     position: relative;
+
+     span {
+       color: var(--Primary-txt);
+     }
+
+   }
+ }

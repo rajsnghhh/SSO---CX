@@ -1,0 +1,36 @@
+@if (totalRecords > 0) {
+  <div class="pagination-wrapper">
+
+    <div class="page-info">
+      Showing <strong>{{ startRecord }}–{{ endRecord }}</strong> of <strong>{{ totalRecords }}</strong>
+    </div>
+
+    <div class="pages">
+      <!-- Prev -->
+      <button class="pg-btn pg-nav" [disabled]="currentPage === 1" (click)="setPage(currentPage - 1)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+
+      <!-- Page Numbers -->
+      @for (page of pageNumbers; track $index) {
+        @if (page === '...') {
+          <span class="pg-dots">···</span>
+        } @else {
+          <button class="pg-btn" [class.active]="currentPage === page" (click)="setPage(page)">
+            {{ page }}
+          </button>
+        }
+      }
+
+      <!-- Next -->
+      <button class="pg-btn pg-nav" [disabled]="currentPage === totalPages()" (click)="setPage(currentPage + 1)">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+}

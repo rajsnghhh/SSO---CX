@@ -1,0 +1,170 @@
+<main class="main_panel">
+    <div class="main_panel_inr">
+        <div class="headerlogin">
+            <div class="h-section">
+                <div class="logo">
+                    <h1><img src="assets/img/logologin.png"><span>SFT</span>Warehouse</h1>
+                </div>
+                <div class="socialicon">
+                    <div class="socialicon_wrapper">
+                        <img src="assets/img/facebook.svg" />
+                        <img src="assets/img/instagram.svg" />
+                        <img src="assets/img/linkedin.svg" />
+                        <img src="assets/img/x-handlar.svg" />
+                        <!-- <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="icon icon-tabler icons-tabler-outline icon-tabler-brand-facebook">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M7 10v4h3v7h4v-7h3l1 -4h-4v-2a1 1 0 0 1 1 -1h3v-4h-3a5 5 0 0 0 -5 5v2h-3" />
+                        </svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="icon icon-tabler icons-tabler-outline icon-tabler-brand-instagram">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4l0 -8" />
+                            <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+                            <path d="M16.5 7.5v.01" />
+                        </svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="icon icon-tabler icons-tabler-outline icon-tabler-brand-linkedin">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M8 11v5" />
+                            <path d="M8 8v.01" />
+                            <path d="M12 16v-5" />
+                            <path d="M16 16v-3a2 2 0 1 0 -4 0" />
+                            <path
+                                d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" />
+                        </svg> -->
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="leftarea">
+            <img src="assets/img/loginblueimg.png">
+            <h2>One Platform. <span>Endless Possibilities.</span>
+            </h2>
+        </div>
+        <div class="rightarea">
+            <div>
+                <div class="companyfrom">
+                    <div class="fromtittle">
+                        <p>Welcome to</p>
+                        <h2><span>SFT</span>Warehouse</h2>
+                    </div>
+                    <form [formGroup]="form" (ngSubmit)="submit()">
+                        <div class="form-group">
+                            <div class="form_section custom_container">
+                                <label for="companyName">Company Code
+                                    <!-- <span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round"
+                                            class="icon icon-tabler icons-tabler-outline icon-tabler-help-hexagon">
+                                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                            <path
+                                                d="M19.875 6.27c.7 .398 1.13 1.143 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033" />
+                                            <path d="M12 16v.01" />
+                                            <path d="M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483" />
+                                        </svg></span> -->
+                                </label>
+                                <div class="row">
+                                    <div class="col-sm-10">
+                                        <div class="customcontrol">
+                                            <input id="companyName" type="text" formControlName="companyName"
+                                                class="form-control" placeholder="Enter company code"
+                                                [class.invalid]="form.controls.companyName.touched && form.controls.companyName.invalid"
+                                                autocomplete="organization" />
+                                            <label>
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                                    viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                    class="icon icon-tabler icons-tabler-outline icon-tabler-help-hexagon">
+                                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                                    <path
+                                                        d="M19.875 6.27c.7 .398 1.13 1.143 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033" />
+                                                    <path d="M12 16v.01" />
+                                                    <path
+                                                        d="M12 13a2 2 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483" />
+                                                </svg>
+                                            </label>
+
+                                            @let c = form.controls.companyName;
+
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <button type="submit" [disabled]="loading || form.invalid">
+                                            @if (!loading) { <svg xmlns="http://www.w3.org/2000/svg" width="8"
+                                                height="13" viewBox="0 0 8 13" fill="none">
+                                                <path d="M1.01819 11.0181L6.01819 6.01807L1.01819 1.01807"
+                                                    stroke="white" stroke-width="2.03636" stroke-linecap="round"
+                                                    stroke-linejoin="round" />
+                                            </svg> } @else { Verifying... }
+                                        </button>
+                                    </div>
+                                </div>
+
+                                @if (c.touched && c.errors) {
+                                <div class="field-error">
+                                    @if (c.errors['required']) { <span>Company name is required.</span> }
+                                    @if (c.errors['minlength']) { <span>Minimum 2 characters.</span> }
+                                </div>
+                                }
+                            </div>
+                        </div>
+
+                        <!-- <button type="submit" [disabled]="loading || form.invalid">
+                            @if (!loading) { Continue } @else { Verifying... }
+                        </button> -->
+
+                        @if (serverError) {
+                        <div class="server-error">{{ serverError }}</div>
+                        }
+                    </form>
+                </div>
+
+                <div class="registerlink">Powered By Shyam Future Tech Pvt. Ltd.</div>
+                <!-- <div class="registerlink" routerLink="/auth/register">Don’t have any account? <a href="">Register
+                        Now</a></div> -->
+            </div>
+        </div>
+
+    </div>
+</main>
+
+
+
+
+
+<!-- <div class="verify-wrapper">
+    <div class="verify-card">
+        <h2>Verify Your Company</h2>
+
+        <form [formGroup]="form" (ngSubmit)="submit()">
+            <div class="form-group">
+                <label for="companyName">Company Name</label>
+                <input id="companyName" type="text" formControlName="companyName" placeholder="Enter company name"
+                    [class.invalid]="form.controls.companyName.touched && form.controls.companyName.invalid"
+                    autocomplete="organization" />
+
+                @let c = form.controls.companyName;
+                @if (c.touched && c.errors) {
+                <div class="field-error">
+                    @if (c.errors['required']) { <span>Company name is required.</span> }
+                    @if (c.errors['minlength']) { <span>Minimum 2 characters.</span> }
+                </div>
+                }
+            </div>
+
+            <button type="submit" [disabled]="loading || form.invalid">
+                @if (!loading) { Verify } @else { Verifying... }
+            </button>
+
+            @if (serverError) {
+            <div class="server-error">{{ serverError }}</div>
+            }
+        </form>
+    </div>
+</div> -->

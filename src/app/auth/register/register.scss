@@ -1,0 +1,43 @@
+
+
+.main_panel .rightarea {
+  margin-top: 5%;
+ 
+  .fromtittle {
+    p {
+      color: #667085;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 20px;
+      margin: 0 0 3px;
+      text-transform: uppercase;
+    }
+ 
+    h2 {
+      color: var(--Primary-txt-dark);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 26px;
+      margin: 0 0 10px;
+      text-align: left;
+      width: max-content;
+      position: relative;
+ 
+      span {
+        color: var(--Primary-txt);
+      }
+ 
+    }
+  }
+ 
+ 
+  button[type="submit"] {
+    margin-left: auto;
+    width: 40%;
+ 
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+}

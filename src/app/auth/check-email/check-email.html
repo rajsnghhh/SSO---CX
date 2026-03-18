@@ -1,0 +1,119 @@
+ 
+<main class="main_panel">
+  <div class="main_panel_inr">
+
+    <!-- Header -->
+    <div class="headerlogin">
+      <div class="h-section">
+        <div class="logo">
+          <h1>
+            <img src="assets/img/logologin.png" />
+            <span>SFT</span>Warehouse
+          </h1>
+        </div>
+      </div>
+    </div>
+
+    <!-- Left -->
+    <div class="leftarea">
+      <img src="assets/img/loginblueimg.png" />
+      <h2>One Platform. <span>Endless Possibilities.</span></h2>
+    </div>
+
+    <!-- Right -->
+    <div class="rightarea">
+      <div>
+        <div class="companyfrom">
+
+          <div class="fromtittle">
+            <h2>Check your email</h2>
+            <p>
+              Please enter the 6-digit verification code we sent to
+              <b>{{ userEmail() }}</b>
+            </p>
+          </div>
+
+          <div class="form-group">
+            <div class="form_section custom_container">
+              <div class="otpbox">
+                <div class="otp-inputs">
+                  @for (item of otp(); track $index; let i = $index) {
+                    <input
+                      #otpInput
+                      class="form-control otp-single"
+                      type="password"
+                      maxlength="1"
+                      inputmode="numeric"
+                      autocomplete="one-time-code"
+                      (input)="onInput($event, i)"
+                      (keydown)="onKeydown($event, i)"
+                      (paste)="onPaste($event)" />
+                  }
+                </div>
+              </div>
+            </div>
+
+            <!-- Error -->
+            @if (errorMsg()) {
+              <div class="server-error">{{ errorMsg() }}</div>
+            }
+          </div>
+
+          <div class="form_section">
+            <div class="customcontrol custom_container">
+              <div class="row">
+
+                <!-- Submit -->
+                <div class="col-sm-12">
+                  <button type="button"
+                    (click)="submit()"
+                    [disabled]="otp().join('').length !== 6 || loading()">
+                    @if (loading()) {
+                      <span class="btn-spinner"></span>
+                    }
+                    {{ loading() ? 'Verifying...' : 'Confirm' }}
+                  </button>
+                </div>
+
+                <!-- Resend timer -->
+                <div class="col-sm-12">
+                  @if (!canResend()) {
+                    <p class="emailsend">
+                      Didn't get the email? Resend in <b>{{ formattedTimer }}</b>
+                    </p>
+                  } @else {
+                    <p class="emailsend">
+                      Didn't get the email?
+                      <b class="resend-link" (click)="resend()">Resend OTP</b>
+                    </p>
+                  }
+                </div>
+
+                <!-- Back -->
+                <div class="col-sm-12">
+                  <a class="backlink" (click)="backToLogin()" style="cursor:pointer">
+                    <span>
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M5 12l14 0" />
+                        <path d="M5 12l6 6" />
+                        <path d="M5 12l6 -6" />
+                      </svg>
+                    </span>
+                    Back to Login
+                  </a>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <div class="registerlink">Powered By Shyam Future Tech Pvt. Ltd.</div>
+      </div>
+    </div>
+
+  </div>
+</main>

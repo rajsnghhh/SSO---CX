@@ -1,0 +1,99 @@
+<div class="pf-page">
+
+  <!-- Header -->
+  <div class="pf-header">
+    <div class="pf-header-left">
+      <a routerLink="/settings/products" class="back-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+      </a>
+      <div>
+        <h2>{{ isEdit() ? 'Edit Product' : 'Create Product' }}</h2>
+        <p>{{ isEdit() ? 'Update product details' : 'Fill in details to add a new product' }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form Card -->
+  <div class="pf-card">
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+      <div class="pf-grid">
+
+        <!-- Product Name -->
+        <div class="form-group">
+          <label>Product Name <span class="req">*</span></label>
+          <input class="form-control"
+            formControlName="product_name"
+            placeholder="Enter product name" />
+          @if (form.controls.product_name.invalid && form.controls.product_name.touched) {
+            <div class="err">Product name is required</div>
+          }
+        </div>
+
+        <!-- Redirect URL -->
+        <div class="form-group">
+          <label>Redirect URL <span class="req">*</span></label>
+          <input class="form-control"
+            formControlName="redirect_url"
+            placeholder="https://example.com" />
+          @if (form.controls.redirect_url.invalid && form.controls.redirect_url.touched) {
+            <div class="err">
+              @if (form.controls.redirect_url.hasError('required')) { Required }
+              @if (form.controls.redirect_url.hasError('pattern')) { Must be a valid URL }
+            </div>
+          }
+        </div>
+
+        <!-- Product Logo URL -->
+        <div class="form-group">
+          <label>Product Logo URL <span class="req">*</span></label>
+          <input class="form-control"
+            formControlName="product_logo"
+            placeholder="https://example.com/logo.png" />
+          @if (form.controls.product_logo.invalid && form.controls.product_logo.touched) {
+            <div class="err">Required</div>
+          }
+        </div>
+
+        <!-- Product Banner URL -->
+        <div class="form-group">
+          <label>Product Banner URL <span class="req">*</span></label>
+          <input class="form-control"
+            formControlName="product_banner"
+            placeholder="https://example.com/banner.png" />
+          @if (form.controls.product_banner.invalid && form.controls.product_banner.touched) {
+            <div class="err">Required</div>
+          }
+        </div>
+
+        <!-- Description — full width -->
+        <div class="form-group full-width">
+          <label>Description <span class="req">*</span></label>
+          <textarea class="form-control"
+            formControlName="description"
+            placeholder="Enter product description"
+            rows="4"></textarea>
+          @if (form.controls.description.invalid && form.controls.description.touched) {
+            <div class="err">Required</div>
+          }
+        </div>
+
+      </div>
+
+      <!-- Actions -->
+      <div class="pf-actions">
+        <a routerLink="/settings/products" class="btn-cancel">Cancel</a>
+        <button type="submit" class="btn-submit" [disabled]="loading() || form.invalid">
+          @if (loading()) {
+            <span class="btn-spinner"></span>
+          }
+          {{ loading() ? (isEdit() ? 'Updating...' : 'Creating...') : (isEdit() ? 'Update Product' : 'Create Product') }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+</div>

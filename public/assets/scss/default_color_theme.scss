@@ -1,0 +1,92 @@
+:root {
+    /* Modal Start */
+    /* --modal_head_bg : linear-gradient(to top, #ffffff, #fcfcfc, #f8f8f8, #f5f5f5, #f2f2f2); */
+    --modal_head_bg: #fff;
+    --modal_head_txt: #c14848;
+    --modal_close: #a31515;
+    --modal_close_bg: #fff;
+    --modal_body_bg: #fff;
+    /* Modal Start */
+
+    /* Side Navigation Colors Start */
+    /* --primary-sidebar : linear-gradient(180deg, #2b8485 -65%, #2b8889 110%); */
+    --primary-sidebar: #0070F2;
+    /* --primary-sidebar : linear-gradient(180deg, #5f3597 -65%, #5f3597 110%); */
+    --primary-sidebar-border: rgba(0, 0, 0, 0.1);
+    --sidebar-txt-active: #0070F2;
+    --sidebar-Bg-active: #E3E9FF;
+    --sidebar-bg: #fff;
+    --sidebar-txt: #333333;
+    --logo-bg: #ffffff;
+    --external-header: #024ca1;
+    --dashboard-btn: #f0565b;
+    --body-bg: #F5EEF8;
+
+    /* Primary Button Colors Start */
+    --Primary-btn: #0070F2;
+
+
+    /* Primary Colors Start */
+    --Primary-txt: #0070F2;
+    --Primary-txt-dark: #0A204B;
+    --Secondary--txt: #344054;
+    --error-txt: #a31515;
+
+    /* --table-head-bg : rgb(91 140 163 / 70%); */
+    --table-head-bg: rgb(255 255 255);
+    --table-line: #D9DEE3;
+    --table-body-bg: #f9f9f9;
+    --table-body-bg-hover: #f7f7f7;
+    --button-bg-shadow: rgb(91 140 163 / 70%);
+
+
+
+
+    /* Icon Colors Start */
+    --edit-icon: #5474ad;
+    --delete-icon: #e16868;
+    --add-icon: #68c960;
+    --popup-icon: #a46ba7;
+    --arrow-icon: #737373;
+    --txt-blue: #0056F3;
+
+    /* TEXT Colors Start */
+    --white-txt: #fff;
+    --black-txt: #000;
+    --light-blue: #f4f5f7;
+
+
+
+    /* Color Start */
+    --light-100: rgba(255, 255, 255, 1);
+    --light-90: rgba(255, 255, 255, 0.9);
+    --light-80: rgba(255, 255, 255, 0.8);
+    --light-70: rgba(255, 255, 255, 0.7);
+    --light-60: rgba(255, 255, 255, 0.6);
+    --light-50: rgba(255, 255, 255, 0.5);
+    --light-40: rgba(255, 255, 255, 0.4);
+    --light-30: rgba(255, 255, 255, 0.3);
+    --dark-100: rgba(0, 0, 0, 1);
+    --dark-90: rgba(0, 0, 0, 0.9);
+    --dark-80: rgba(0, 0, 0, 0.8);
+    --dark-70: rgba(0, 0, 0, 0.7);
+    --dark-60: rgba(0, 0, 0, 0.6);
+    --dark-50: rgba(0, 0, 0, 0.5);
+    --dark-40: rgba(0, 0, 0, 0.4);
+    --dark-30: rgba(0, 0, 0, 0.3);
+    --dark-20: rgba(0, 0, 0, 0.2);
+    --dark-10: rgba(0, 0, 0, 0.1);
+    --dark-05: rgba(0, 0, 0, 0.05);
+
+    /*Product Color*/
+    --evl: #083198;
+    --construct: #B7852E;
+    --dox: #28196F;
+    --bites: #136228;
+    --travel: #25316B;
+    --asset: #8B1415;
+    --crm: #185078;
+    --vms: #58419C;
+    --roll: #001B48;
+
+}

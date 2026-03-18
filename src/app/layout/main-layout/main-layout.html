@@ -1,0 +1,10 @@
+<div class="app-shell">
+  <app-sidebar-component />
+  <div class="app-body">
+    <app-header-component (toggleSidebar)="toggleSidebar()" />
+    <main class="main-content">
+      <router-outlet />
+    </main>
+    <app-footer-component />
+  </div>
+</div>

@@ -1,0 +1,114 @@
+<main class="main_panel">
+  <div class="main_panel_inr">
+    <div class="headerlogin">
+      <div class="h-section">
+        <div class="logo">
+          <h1><img src="assets/img/logologin.png"><span>SFT</span>Warehouse</h1>
+        </div>
+        <div class="socialicon">
+          <div class="socialicon_wrapper">
+            <img src="assets/img/facebook.svg" />
+            <img src="assets/img/instagram.svg" />
+            <img src="assets/img/linkedin.svg" />
+            <img src="assets/img/x-handlar.svg" />
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="leftarea">
+      <img src="assets/img/loginblueimg.png">
+      <h2>One Platform. <span>Endless Possibilities.</span></h2>
+    </div>
+    <div class="rightarea">
+      <div>
+        <div class="companyfrom">
+          <div class="fromtittle">
+            <p>Welcome to</p>
+            <h2><span>SFT</span>Warehouse</h2>
+          </div>
+
+
+
+          <form [formGroup]="form" (ngSubmit)="submit()">
+            <div class="form-group">
+
+              <div class="form_section">
+                <label>username</label>
+                <div class="customcontrol">
+                  <input class="form-control" type="username" formControlName="username"
+                    placeholder="you@example.com" />
+                  <label title="Username">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                      class="icon icon-tabler icons-tabler-outline icon-tabler-user-circle">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                      <path d="M9 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+                      <path d="M6.168 18.849a4 4 0 0 1 3.832 -2.849h4a4 4 0 0 1 3.834 2.855" />
+                    </svg>
+                  </label>
+                </div>
+                @if (form.controls.username.invalid && form.controls.username.touched) { <div class="err">Enter a
+                  valid
+                  username</div> }
+              </div>
+
+              <div class="form_section">
+                <label>Password</label>
+                <div class="customcontrol">
+                  <input class="form-control" [type]="showPassword() ? 'text' : 'password'" formControlName="password"
+                    placeholder="••••••••" />
+                  <label title="Password" (click)="togglePassword()" style="cursor:pointer">
+                    @if (showPassword()) {
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                      <line x1="1" y1="1" x2="23" y2="23" />
+                    </svg>
+                    } @else {
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    }
+                  </label>
+                </div>
+                @if (form.controls.password.invalid && form.controls.password.touched) { <div class="err">Min 8
+                  characters
+                </div> }
+
+              </div>
+
+
+              <div class="form_section">
+                <div class="customcontrol">
+
+                  <!-- <div class="chk"><input type="checkbox" formControlName="remember" /> <span>Remember me</span></div> -->
+                  <a routerLink="/auth/forgot-password" class="link">Forgot password?</a>
+                  <button type="submit" [disabled]="loading() || form.invalid">
+                    {{ loading() ? 'Signing in…' : 'Sign in' }}
+                  </button>
+
+                </div>
+              </div>
+
+              @if (errorMsg()) {
+              <div class="server-error">{{ errorMsg() }}</div>
+              }
+            </div>
+ 
+          </form>
+
+        </div>
+
+        <div class="registerlink">Powered By Shyam Future Tech Pvt. Ltd.</div>
+        <!-- <div class="registerlink" routerLink="/auth/register">Don’t have any account? <a href="">Create one</a></div> -->
+      </div>
+    </div>
+
+  </div>
+</main>
