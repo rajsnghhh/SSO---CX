@@ -20,7 +20,7 @@ export class VerifyCompany {
   serverError = '';
 
   form = this.fb.nonNullable.group({
-    schema_name: ['', [Validators.required, Validators.minLength(2)]]
+    schema_name: ['', [Validators.required, Validators.minLength(3)]]
   });
 
   get c() { return this.form.controls; }
