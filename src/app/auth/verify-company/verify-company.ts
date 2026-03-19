@@ -20,7 +20,7 @@ export class VerifyCompany {
   serverError = '';
 
   form = this.fb.nonNullable.group({
-    schema_name: ['', [Validators.required, Validators.minLength(3)]]
+    company_code: ['', [Validators.required, Validators.minLength(3)]]
   });
 
   get c() { return this.form.controls; }
@@ -31,7 +31,7 @@ export class VerifyCompany {
     this.loading = true;
     this.serverError = '';
 
-    this.auth.verifyCompany(this.form.value.schema_name!).subscribe({
+    this.auth.verifyCompany(this.form.value.company_code!).subscribe({
       next: () => {
         this.loading = false;
         this.toast.success('Company verified successfully!');

@@ -17,8 +17,7 @@ export class AuthService {
   // ✅ NEW — first step before login
   verifyCompany(company_code: string) {
     return this.api.post(ENDPOINTS.auth.verifyCompany, {
-      tenant_name: company_code,
-      schema_name: company_code
+      company_code: company_code
     }).pipe(
       tap((res: any) => {
         if (!res.is_active) {
@@ -39,7 +38,7 @@ export class AuthService {
     return this.api.post(ENDPOINTS.auth.login, {
       username: data.username,
       password: data.password,
-      tenant_id: company?.tenant_id ?? null, // ✅ attach tenant_id
+      // tenant_id: company?.tenant_id ?? null, // ✅ attach tenant_id
     }).pipe(
       tap((res: any) => {
         if (res.user?.is_mfa_enabled) {

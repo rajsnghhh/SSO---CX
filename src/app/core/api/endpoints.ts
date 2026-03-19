@@ -1,13 +1,13 @@
 export const ENDPOINTS = {
   auth: {
     verifyCompany: 'api/client/auth/verify-company',
-    login: 'api/auth/login',
-    logout: 'api/auth/logout',
-    refresh: 'api/auth/refresh-token',
-    forgotPassword: 'api/auth/forgot-password',
-    changePassword: 'api/auth/change_password',
-    verifyMfa: 'api/auth/verify-mfa',
-    resendOtp: '/api/auth/resend-otp'
+    login: 'api/client/auth/login',
+    logout: 'api/client/auth/logout',
+    refresh: 'api/client/auth/refresh-token',
+    forgotPassword: 'api/client/auth/forgot-password',
+    changePassword: 'api/client/auth/change_password',
+    verifyMfa: 'api/client/auth/verify-mfa',
+    resendOtp: '/api/client/auth/resend-otp'
   },
 
   products: {

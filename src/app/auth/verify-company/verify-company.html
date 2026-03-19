@@ -34,13 +34,13 @@
             <div class="form-group">
               <div class="form_section custom_container">
 
-                <label for="schema_name">Company Code</label>
+                <label for="company_code">Company Code</label>
 
                 <!-- ✅ input-with-btn layout -->
                 <div class="input-with-btn">
                   <div class="customcontrol">
-                    <input id="schema_name" type="text" formControlName="schema_name" class="form-control"
-                      placeholder="Enter company code" [class.invalid]="c.schema_name.touched && c.schema_name.invalid"
+                    <input id="company_code" type="text" formControlName="company_code" class="form-control"
+                      placeholder="Enter company code" [class.invalid]="c.company_code.touched && c.company_code.invalid"
                       autocomplete="organization" />
 
                     <!-- Help icon -->
@@ -70,10 +70,10 @@
                 </div>
 
                 <!-- Validation errors -->
-                @if (c.schema_name.touched && c.schema_name.errors) {
+                @if (c.company_code.touched && c.company_code.errors) {
                 <div class="field-error">
-                  @if (c.schema_name.errors['required']) { <span>Company code is required.</span> }
-                  @if (c.schema_name.errors['minlength']) { <span>Minimum 3 characters required.</span> }
+                  @if (c.company_code.errors['required']) { <span>Company code is required.</span> }
+                  @if (c.company_code.errors['minlength']) { <span>Minimum 3 characters required.</span> }
                 </div>
                 }
 
