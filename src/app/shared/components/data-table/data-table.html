@@ -72,7 +72,8 @@
                   @case ('image') {
                     <div class="cell-img">
                       <img [src]="getCellValue(row, col.key)"
-                        onerror="this.src='assets/img/placeholder.png'" />
+                        (error)="hideImage($event)"  
+                        /><!--  onerror="this.src='assets/img/placeholder.png'"  -->
                     </div>
                   }
                   @case ('link') {

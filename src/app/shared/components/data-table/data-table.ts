@@ -106,4 +106,9 @@ export class DataTable implements OnChanges {
       day: '2-digit', month: 'short', year: 'numeric'
     });
   }
+
+  hideImage(event: any) {
+  event.target.style.display = 'none';
+}
+
 }

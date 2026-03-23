@@ -4,8 +4,15 @@ import { Injectable, signal } from '@angular/core';
 export class LoaderService {
   loading = signal(false);
 
-  show() { this.loading.set(true); }
-  hide() { this.loading.set(false); }
+  // show() { this.loading.set(true); }
+  // hide() { this.loading.set(false); }
+  show() {
+    Promise.resolve().then(() => this.loading.set(true));  // ✅
+  }
+
+  hide() {
+    Promise.resolve().then(() => this.loading.set(false)); // ✅
+  }
   // private hideTimer: ReturnType<typeof setTimeout> | null = null;
   // private readonly MIN_DISPLAY_MS = 1000; // ✅ minimum visible time
 
