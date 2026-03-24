@@ -35,6 +35,8 @@ export class UsersList implements OnInit {
   actions: TableAction[] = [
     { label: 'Edit', type: 'edit' },
     { label: 'Delete', type: 'delete' },
+    { label: 'Access', type: 'view' },
+
   ];
 
   ngOnInit() {
@@ -77,5 +79,9 @@ export class UsersList implements OnInit {
         }
       });
     });
+  }
+
+  onView(user: any) {
+
   }
 } 
