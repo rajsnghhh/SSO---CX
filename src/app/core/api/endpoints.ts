@@ -25,16 +25,17 @@ export const ENDPOINTS = {
   },
 
   users: {
-    create: '/api/client/user/create',
-    list: '/api/client/user/user-list',
-    getById: (id: number) => `/api/client/user/get-user/${id}`,
-    update: (id: number) => `/api/client/user/update-user/${id}`,
-    delete: (id: number) => `/api/client/user/delete-user/${id}`,
+    create: 'api/client/user/create',
+    list: 'api/client/user/user-list',
+    getById: (id: number) => `api/client/user/get-user/${id}`,
+    update: (id: number) => `api/client/user/update-user/${id}`,
+    delete: (id: number) => `api/client/user/delete-user/${id}`,
   },
 
-
   clientProducts: {
-    getByClient: (clientId: number) => `/api/client/product/get-client-products/${clientId}`,
-    getDetails: `/api/client/product/get-product-details`,  // ✅ query params
+    getByClient: (clientId: number) => `api/client/product/get-client-products/${clientId}`,
+    getDetails: `api/client/product/get-product-details`,
+    grantAccess: (clientId: number) => `api/client/product/grant-user-product-access/${clientId}`,
+    updateAccess: (clientId: number) => `api/client/product/update-user-product-access/${clientId}`,
   }
 };
