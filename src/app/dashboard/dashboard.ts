@@ -1,39 +1,108 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import { AuthService } from '../core/auth/auth.service';
+import { ApiService } from '../core/api/api.service';
+import { ENDPOINTS } from '../core/api/endpoints';
+import { Modal } from '../shared/components/modal/modal';
+import { ToasterService } from '../shared/services/toaster.service';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [],
+  imports: [Modal],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
 })
-export class Dashboard {
+export class Dashboard implements OnInit {
   private auth = inject(AuthService);
+  private api = inject(ApiService);
+  private toast = inject(ToasterService);
+  private cdr = inject(ChangeDetectorRef);
+
   user = this.auth.getUser();
+  productLists: Array<any> = [];
+  // ✅ modal state
+  modalVisible = false;
+  modalLoading = false;
+  selectedProduct: any = null;
 
   stats = [
-    { label: 'Total Products',   value: '124',    change: '+12%', up: true,  icon: 'box'    },
-    { label: 'Active Customers', value: '3,842',  change: '+8%',  up: true,  icon: 'users'  },
-    { label: 'Total Orders',     value: '18,294', change: '+23%', up: true,  icon: 'orders' },
-    { label: 'Revenue',          value: '₹4.2L',  change: '-3%',  up: false, icon: 'revenue'},
+    { label: 'Total Products', value: '0', change: '+0%', up: true, icon: 'box' },
+    { label: 'Active Users', value: '0', change: '+0%', up: true, icon: 'users' },
+    { label: 'Total Orders', value: '0', change: '+0%', up: true, icon: 'orders' },
+    { label: 'Revenue', value: '₹0', change: '+0%', up: true, icon: 'revenue' },
   ];
 
   recentActivity = [
-    { action: 'New product added',       detail: 'WarehouseX Pro',      time: '2 min ago',   type: 'product'  },
-    { action: 'Customer registered',     detail: 'Rajmani Singh',       time: '15 min ago',  type: 'customer' },
-    { action: 'Order fulfilled',         detail: 'Order #18294',        time: '1 hour ago',  type: 'order'    },
-    { action: 'Product updated',         detail: 'StockMaster v2',      time: '2 hours ago', type: 'product'  },
-    { action: 'New customer onboarded',  detail: 'Tech Corp Ltd',       time: '3 hours ago', type: 'customer' },
-    { action: 'Order fulfilled',         detail: 'Order #18289',        time: '5 hours ago', type: 'order'    },
+    { action: 'New product added', detail: 'WarehouseX Pro', time: '2 min ago', type: 'product' },
+    { action: 'Customer registered', detail: 'Rajmani Singh', time: '15 min ago', type: 'customer' },
+    { action: 'Order fulfilled', detail: 'Order #18294', time: '1 hour ago', type: 'order' },
+    { action: 'Product updated', detail: 'StockMaster v2', time: '2 hours ago', type: 'product' },
+    { action: 'New customer onboarded', detail: 'Tech Corp Ltd', time: '3 hours ago', type: 'customer' },
+    { action: 'Order fulfilled', detail: 'Order #18289', time: '5 hours ago', type: 'order' },
   ];
 
   topProducts = [
-    { name: 'WarehouseX Pro',  customers: 142, growth: 85 },
-    { name: 'StockMaster',     customers: 98,  growth: 62 },
-    { name: 'LogiTrack',       customers: 76,  growth: 48 },
-    { name: 'ShipEase',        customers: 54,  growth: 34 },
-    { name: 'OrderFlow',       customers: 31,  growth: 20 },
+    { name: 'WarehouseX Pro', customers: 142, growth: 85 },
+    { name: 'StockMaster', customers: 98, growth: 62 },
+    { name: 'LogiTrack', customers: 76, growth: 48 },
+    { name: 'ShipEase', customers: 54, growth: 34 },
+    { name: 'OrderFlow', customers: 31, growth: 20 },
   ];
+
+  ngOnInit() {
+    Promise.resolve().then(() => this.loadClientProducts());
+  }
+
+  loadClientProducts() {
+    const clientId = this.user?.id ?? 0;
+    this.api.get(ENDPOINTS.clientProducts.getByClient(clientId)).subscribe({
+      next: (res: any) => {
+        const products = res.data.products ?? [];
+        this.productLists = products
+        console.log(res.data.products);
+
+        this.stats = [
+          {
+            label: 'Total Products',
+            value: String(products.length),
+            change: '+0%',
+            up: true,
+            icon: 'box'
+          },
+          {
+            label: 'Active Users',
+            value: '0',
+            change: '+0%',
+            up: true,
+            icon: 'users'
+          },
+          {
+            label: 'Total Orders',
+            value: '0',
+            change: '+0%',
+            up: true,
+            icon: 'orders'
+          },
+          {
+            label: 'Revenue',
+            value: '₹0',
+            change: '+0%',
+            up: true,
+            icon: 'revenue'
+          },
+        ];
+
+        // ✅ update top products from API
+        this.topProducts = products.slice(0, 5).map((p: any, i: number) => ({
+          name: p.product_name,
+          customers: p.modules_count ?? 0,
+          growth: Math.max(10, 85 - (i * 15)), // ✅ relative growth bar
+        }));
+
+        this.cdr.detectChanges();
+      },
+      error: () => console.error('Failed to load dashboard stats')
+    });
+  }
 
   get greeting(): string {
     const h = new Date().getHours();
@@ -46,5 +115,37 @@ export class Dashboard {
     return new Date().toLocaleDateString('en-IN', {
       weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
     });
+  }
+
+  // ✅ open modal and fetch product details
+  openProductDetails(product: any) { 
+    this.modalVisible = true;
+    this.modalLoading = true;
+    this.selectedProduct = null;
+
+    const clientId = this.user?.id ?? 0;
+    const productId = product.id;
+
+    this.api.get(ENDPOINTS.clientProducts.getDetails, {
+      client_id: clientId,
+      product_id: productId
+    }).subscribe({
+      next: (res: any) => { 
+        
+        this.selectedProduct = res.data ?? res;
+        this.modalLoading = false;
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.toast.error('Failed to load product details');
+        this.modalLoading = false;
+        this.modalVisible = false;
+      }
+    });
+  }
+
+  closeModal() {
+    this.modalVisible = false;
+    this.selectedProduct = null;
   }
 }

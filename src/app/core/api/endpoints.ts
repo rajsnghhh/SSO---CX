@@ -22,5 +22,19 @@ export const ENDPOINTS = {
     list: 'api/onboarding/onboard-client-list',
     update: (id: number) => `api/onboarding/onboard-client/${id}`,
     delete: (id: number) => `api/onboarding/onboard-client/${id}`,
+  },
+
+  users: {
+    create: '/api/client/user/create',
+    list: '/api/client/user/user-list',
+    getById: (id: number) => `/api/client/user/get-user/${id}`,
+    update: (id: number) => `/api/client/user/update-user/${id}`,
+    delete: (id: number) => `/api/client/user/delete-user/${id}`,
+  },
+
+
+  clientProducts: {
+    getByClient: (clientId: number) => `/api/client/product/get-client-products/${clientId}`,
+    getDetails: `/api/client/product/get-product-details`,  // ✅ query params
   }
 };
