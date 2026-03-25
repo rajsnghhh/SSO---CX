@@ -35,7 +35,10 @@ export const ENDPOINTS = {
   clientProducts: {
     getByClient: (clientId: number) => `api/client/product/get-client-products/${clientId}`,
     getDetails: `api/client/product/get-product-details`,
-    grantAccess: (clientId: number) => `api/client/product/grant-user-product-access/${clientId}`,
-    updateAccess: (clientId: number) => `api/client/product/update-user-product-access/${clientId}`,
+    manageUserProductAccess: (clientId: number, userId: number) => `api/client/product/manage-user-product-access/${clientId}/${userId}`,
+  },
+
+  userProducts: {
+    getByUser: (userId: number) => `api/client/product/user-product-access/${userId}`
   }
-};
+}; 

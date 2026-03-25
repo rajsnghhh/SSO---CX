@@ -31,6 +31,8 @@
     }
 
     <!-- ✅ Settings group -->
+    @if (user?.is_superuser){
+
     <div class="menu-group">
 
       <a class="menu-parent" [class.active]="settingsOpen()" (click)="toggleSettings()">
@@ -50,16 +52,19 @@
       <!-- ✅ Submenu — loop -->
       @if (open() && settingsOpen()) {
       <div class="submenu">
-        @for (sub of settingsItems; track sub.route) {
+        @for (sub of getSettingsItems(); track sub.route) {
         <a [routerLink]="sub.route" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: sub.exact ?? false }">
           <span class="sub-dot"></span>
           {{ sub.label }}
         </a>
         }
       </div>
+
+
       }
 
     </div>
+  }
 
   </nav>
 </aside>

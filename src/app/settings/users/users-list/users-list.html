@@ -1,7 +1,7 @@
-<!-- <div class="pl-page">
+<div class="pl-page">
   <div class="pl-header">
     <div>
-      <h2>Users</h2>
+      <h2>User-Management</h2>
       <p>Manage all users</p>
     </div>
     <a routerLink="/settings/users/create" class="btn-primary">
@@ -18,109 +18,71 @@
     <app-data-table [columns]="columns" [data]="users" [actions]="actions" [pageSize]="10" [searchable]="true"
       (onEdit)="onEdit($event)" (onDelete)="onDelete($event)" (onView)="onView($event)" />
   </div>
-</div> -->
-
-<div class="pl-page">
-  <div class="pl-header">
-    <div>
-      <h2>Users</h2>
-      <p>Manage all users</p>
-    </div>
-    <a routerLink="/settings/users/create" class="btn-primary">
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-        <line x1="12" y1="5" x2="12" y2="19"/>
-        <line x1="5" y1="12" x2="19" y2="12"/>
-      </svg>
-      Add User
-    </a>
-  </div>
-
-  <div class="pl-card">
-    <app-data-table
-      [columns]="columns"
-      [data]="users"
-      [actions]="actions"
-      [pageSize]="10"
-      [searchable]="true"
-      (onEdit)="onEdit($event)"
-      (onDelete)="onDelete($event)"
-      (onView)="onView($event)" />
-  </div>
 </div>
 
 <!-- ✅ Product Access Modal -->
-<app-modal
-  title="Manage Product Access"
-  [visible]="modalVisible"
-  (closed)="closeModal()">
+<app-modal title="Manage Product Access" [visible]="modalVisible" (closed)="closeModal()">
 
   @if (modalLoading) {
-    <div class="access-loader">
-      <div class="spinner"></div>
-      <p>Loading products...</p>
-    </div>
+  <div class="access-loader">
+    <div class="spinner"></div>
+    <p>Loading products...</p>
+  </div>
   } @else {
 
-    <!-- User info -->
-    <div class="access-user">
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-        <circle cx="12" cy="7" r="4"/>
-      </svg>
-      <span>{{ selectedUser?.first_name }} {{ selectedUser?.last_name }}</span>
-      <span class="access-username">@{{ selectedUser?.username }}</span>
-    </div>
+  <!-- User info -->
+  <div class="access-user">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+      <circle cx="12" cy="7" r="4" />
+    </svg>
+    <span>{{ selectedUser?.first_name }} {{ selectedUser?.last_name }}</span>
+    <span class="access-username">@{{ selectedUser?.username }}</span>
+  </div>
 
-    <!-- Select All -->
-    <div class="access-select-all">
+  <!-- Select All -->
+  <div class="access-select-all">
+    <label class="access-checkbox">
+      <input type="checkbox" [checked]="allSelected" (change)="toggleAll($any($event.target).checked)" />
+      <span>Select All Products</span>
+    </label>
+  </div>
+
+  <!-- Products List -->
+  <div class="access-products">
+    @for (product of allProducts; track product.id) {
+    <div class="access-product-item">
       <label class="access-checkbox">
-        <input type="checkbox"
-          [checked]="allSelected"
-          (change)="toggleAll($any($event.target).checked)" />
-        <span>Select All Products</span>
+        <input type="checkbox" [checked]="product.has_access"
+          (change)="toggleProduct(product, $any($event.target).checked)" />
+        <div class="access-product-info">
+          @if (product.product_logo) {
+          <img [src]="product.product_logo" [alt]="product.product_name"
+            (error)="$any($event.target).style.display='none'" />
+          }
+          <div>
+            <p class="access-product-name">{{ product.product_name }}</p>
+            <p class="access-product-desc">{{ product.description }}</p>
+          </div>
+        </div>
       </label>
     </div>
+    }
 
-    <!-- Products List -->
-    <div class="access-products">
-      @for (product of allProducts; track product.id) {
-        <div class="access-product-item">
-          <label class="access-checkbox">
-            <input type="checkbox"
-              [checked]="product.has_access"
-              (change)="toggleProduct(product, $any($event.target).checked)" />
-            <div class="access-product-info">
-              @if (product.product_logo) {
-                <img [src]="product.product_logo"
-                  [alt]="product.product_name"
-                  (error)="$any($event.target).style.display='none'" />
-              }
-              <div>
-                <p class="access-product-name">{{ product.product_name }}</p>
-                <p class="access-product-desc">{{ product.description }}</p>
-              </div>
-            </div>
-          </label>
-        </div>
-      }
+    @if (allProducts.length === 0) {
+    <div class="access-empty">No products available</div>
+    }
+  </div>
 
-      @if (allProducts.length === 0) {
-        <div class="access-empty">No products available</div>
-      }
-    </div>
-
-    <!-- Save Button -->
-    <div class="access-footer">
-      <button class="btn-cancel-access" (click)="closeModal()">Cancel</button>
-      <button class="btn-save-access"
-        [disabled]="savingAccess"
-        (click)="saveAccess()">
-        @if (savingAccess) { <span class="spinner-sm"></span> }
-        {{ savingAccess ? 'Saving...' : 'Save Access' }}
-      </button>
-    </div>
+  <!-- Save Button -->
+  <div class="access-footer">
+    <button class="btn-cancel-access" (click)="closeModal()">Cancel</button>
+    <button class="btn-save-access" [disabled]="savingAccess" (click)="saveAccess()"><!-- [disabled]="savingAccess || !hasAnySelected"  -->
+      @if (savingAccess) { <span class="spinner-sm"></span> }
+      {{ savingAccess ? 'Saving...' : 'Save Access' }}
+    </button>
+  </div>
 
   }
 

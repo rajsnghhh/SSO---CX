@@ -52,55 +52,60 @@ export class Dashboard implements OnInit {
     Promise.resolve().then(() => this.loadClientProducts());
   }
 
+  /*  // this.stats = [
+          //   {
+          //     label: 'Total Products',
+          //     value: String(products.length),
+          //     change: '+0%',
+          //     up: true,
+          //     icon: 'box'
+          //   },
+          //   {
+          //     label: 'Active Users',
+          //     value: '0',
+          //     change: '+0%',
+          //     up: true,
+          //     icon: 'users'
+          //   },
+          //   {
+          //     label: 'Total Orders',
+          //     value: '0',
+          //     change: '+0%',
+          //     up: true,
+          //     icon: 'orders'
+          //   },
+          //   {
+          //     label: 'Revenue',
+          //     value: '₹0',
+          //     change: '+0%',
+          //     up: true,
+          //     icon: 'revenue'
+          //   },
+          // ];
+
+          // // ✅ update top products from API
+          // this.topProducts = products.slice(0, 5).map((p: any, i: number) => ({
+          //   name: p.product_name,
+          //   customers: p.modules_count ?? 0,
+          //   growth: Math.max(10, 85 - (i * 15)), // ✅ relative growth bar
+          // }));
+ */
   loadClientProducts() {
     const clientId = this.user?.id ?? 0;
-    this.api.get(ENDPOINTS.clientProducts.getByClient(clientId)).subscribe({
+
+    const endpoint = this.user?.is_superuser
+      ? ENDPOINTS.clientProducts.getByClient(clientId)
+      : ENDPOINTS.userProducts.getByUser(clientId);
+
+    this.api.get(endpoint).subscribe({
       next: (res: any) => {
-        const products = res.data.products ?? [];
-        this.productLists = products
-        console.log(res.data.products);
-
-        this.stats = [
-          {
-            label: 'Total Products',
-            value: String(products.length),
-            change: '+0%',
-            up: true,
-            icon: 'box'
-          },
-          {
-            label: 'Active Users',
-            value: '0',
-            change: '+0%',
-            up: true,
-            icon: 'users'
-          },
-          {
-            label: 'Total Orders',
-            value: '0',
-            change: '+0%',
-            up: true,
-            icon: 'orders'
-          },
-          {
-            label: 'Revenue',
-            value: '₹0',
-            change: '+0%',
-            up: true,
-            icon: 'revenue'
-          },
-        ];
-
-        // ✅ update top products from API
-        this.topProducts = products.slice(0, 5).map((p: any, i: number) => ({
-          name: p.product_name,
-          customers: p.modules_count ?? 0,
-          growth: Math.max(10, 85 - (i * 15)), // ✅ relative growth bar
-        }));
-
+        this.productLists = res.data?.products ?? [];
+        if (!this.user?.is_superuser) {
+          this.productLists = this.productLists.filter((res: any) => res.has_access)
+        }
         this.cdr.detectChanges();
       },
-      error: () => console.error('Failed to load dashboard stats')
+      error: () => console.error('Failed to load products')
     });
   }
 
@@ -118,7 +123,7 @@ export class Dashboard implements OnInit {
   }
 
   // ✅ open modal and fetch product details
-  openProductDetails(product: any) { 
+  openProductDetails(product: any) {
     this.modalVisible = true;
     this.modalLoading = true;
     this.selectedProduct = null;
@@ -130,8 +135,8 @@ export class Dashboard implements OnInit {
       client_id: clientId,
       product_id: productId
     }).subscribe({
-      next: (res: any) => { 
-        
+      next: (res: any) => {
+
         this.selectedProduct = res.data ?? res;
         this.modalLoading = false;
         this.cdr.detectChanges();

@@ -1,91 +1,3 @@
-// import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
-// import { Router, RouterLink } from '@angular/router';
-// import { ApiService } from '../../../core/api/api.service';
-// import { ENDPOINTS } from '../../../core/api/endpoints';
-// import { ToasterService } from '../../../shared/services/toaster.service';
-// import { LoaderService } from '../../../shared/services/loader.service';
-// import { ConfirmService } from '../../../shared/services/confirm.service';
-// import { DataTable, TableColumn, TableAction } from '../../../shared/components/data-table/data-table';
-
-// @Component({
-//   selector: 'app-users-list',
-//   imports: [RouterLink, DataTable],
-//   templateUrl: './users-list.html',
-//   styleUrl: './users-list.scss',
-// })
-// export class UsersList implements OnInit {
-//   private api = inject(ApiService);
-//   private router = inject(Router);
-//   private toast = inject(ToasterService);
-//   private loader = inject(LoaderService);
-//   private confirm = inject(ConfirmService);
-//   private cdr = inject(ChangeDetectorRef);
-
-//   users: any[] = [];
-
-//   columns: TableColumn[] = [
-//     { key: 'username', label: 'Username', type: 'text', sortable: true },
-//     { key: 'first_name', label: 'First Name', type: 'text', sortable: true },
-//     { key: 'last_name', label: 'Last Name', type: 'text' },
-//     { key: 'email', label: 'Email', type: 'text', sortable: true },
-//     { key: 'mobile', label: 'Mobile', type: 'text' },
-//     { key: 'gender', label: 'Gender', type: 'text' },
-//   ];
-
-//   actions: TableAction[] = [
-//     { label: 'Edit', type: 'edit' },
-//     { label: 'Delete', type: 'delete' },
-//     { label: 'Access', type: 'view' },
-
-//   ];
-
-//   ngOnInit() {
-//     Promise.resolve().then(() => this.loadUsers());
-//   }
-
-//   loadUsers() {
-//     this.loader.show();
-//     this.api.get(ENDPOINTS.users.list).subscribe({
-//       next: (res: any) => {
-//         this.users = res.users ?? res.data?.users ?? res.data ?? [];
-//         this.cdr.detectChanges(); // ✅
-//       },
-//       error: () => this.toast.error('Failed to load users'),
-//       complete: () => this.loader.hide()
-//     });
-//   }
-
-//   onEdit(user: any) {
-//     this.router.navigate(['/settings/users/edit', user.id]);
-//   }
-
-//   onDelete(user: any) {
-//     this.confirm.open({
-//       title: 'Delete User',
-//       message: `Are you sure you want to delete "${user.username}"?`,
-//       confirmText: 'Delete',
-//       type: 'danger'
-//     }).subscribe(confirmed => {
-//       if (!confirmed) return;
-//       this.loader.show();
-//       this.api.delete(ENDPOINTS.users.delete(user.id)).subscribe({
-//         next: () => {
-//           this.toast.success('User deleted!');
-//           this.loadUsers();
-//         },
-//         error: () => {
-//           this.toast.error('Delete failed');
-//           this.loader.hide();
-//         }
-//       });
-//     });
-//   }
-
-//   onView(user: any) {
-
-//   }
-// } 
-
 import { Component, inject, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { ApiService } from '../../../core/api/api.service';
@@ -93,9 +5,10 @@ import { ENDPOINTS } from '../../../core/api/endpoints';
 import { ToasterService } from '../../../shared/services/toaster.service';
 import { LoaderService } from '../../../shared/services/loader.service';
 import { ConfirmService } from '../../../shared/services/confirm.service';
+import { TokenStorage } from '../../../core/auth/token-storage.service';
+
 import { DataTable, TableColumn, TableAction } from '../../../shared/components/data-table/data-table';
 import { Modal } from '../../../shared/components/modal/modal';
-import { TokenStorage } from '../../../core/auth/token-storage.service';
 
 @Component({
   selector: 'app-users-list',
@@ -104,45 +17,49 @@ import { TokenStorage } from '../../../core/auth/token-storage.service';
   styleUrl: './users-list.scss',
 })
 export class UsersList implements OnInit {
-  private api     = inject(ApiService);
-  private router  = inject(Router);
-  private toast   = inject(ToasterService);
-  private loader  = inject(LoaderService);
+  private api = inject(ApiService);
+  private router = inject(Router);
+  private toast = inject(ToasterService);
+  private loader = inject(LoaderService);
   private confirm = inject(ConfirmService);
-  private cdr     = inject(ChangeDetectorRef);
-  private store   = inject(TokenStorage);
+  private cdr = inject(ChangeDetectorRef);
+  private store = inject(TokenStorage);
 
-  // ✅ get client info from company cookie
   company = this.store.getCompany();
-
   users: any[] = [];
 
-  // ── Modal state ───────────────────────────────────
-  modalVisible  = false;
-  modalLoading  = false;
-  savingAccess  = false;
+  // Modal state
+  modalVisible = false;
+  modalLoading = false;
+  savingAccess = false;
   selectedUser: any = null;
-  allProducts:  any[] = [];
+
+  // Products (same for all users)
+  allProducts: any[] = [];
 
   columns: TableColumn[] = [
-    { key: 'username',   label: 'Username',   type: 'text', sortable: true },
-    { key: 'first_name', label: 'First Name',  type: 'text', sortable: true },
-    { key: 'last_name',  label: 'Last Name',   type: 'text'                 },
-    { key: 'email',      label: 'Email',       type: 'text', sortable: true },
-    { key: 'mobile',     label: 'Mobile',      type: 'text'                 },
-    { key: 'gender',     label: 'Gender',      type: 'text'                 },
+    { key: 'username', label: 'Username', type: 'text', sortable: true },
+    { key: 'first_name', label: 'First Name', type: 'text', sortable: true },
+    { key: 'last_name', label: 'Last Name', type: 'text' },
+    { key: 'email', label: 'Email', type: 'text', sortable: true },
+    { key: 'mobile', label: 'Mobile', type: 'text' },
+    { key: 'gender', label: 'Gender', type: 'text' },
   ];
 
   actions: TableAction[] = [
-    { label: 'Edit',   type: 'edit'   },
+    { label: 'Edit', type: 'edit' },
     { label: 'Delete', type: 'delete' },
-    { label: 'Access', type: 'view'   },
+    { label: 'Access', type: 'view' },
   ];
 
   ngOnInit() {
-    Promise.resolve().then(() => this.loadUsers());
+    Promise.resolve().then(() => {
+      this.loadUsers();
+      this.loadClientProducts();
+    });
   }
 
+  // ── Load Users ───────────────────────────────────── 
   loadUsers() {
     this.loader.show();
     this.api.get(ENDPOINTS.users.list).subscribe({
@@ -161,67 +78,81 @@ export class UsersList implements OnInit {
 
   onDelete(user: any) {
     this.confirm.open({
-      title:       'Delete User',
-      message:     `Are you sure you want to delete "${user.username}"?`,
+      title: 'Delete User',
+      message: `Are you sure you want to delete "${user.username}"?`,
       confirmText: 'Delete',
-      type:        'danger'
+      type: 'danger'
     }).subscribe(confirmed => {
       if (!confirmed) return;
+
       this.loader.show();
       this.api.delete(ENDPOINTS.users.delete(user.id)).subscribe({
         next: () => {
-          this.toast.success('User deleted!');
+          this.toast.success('User deleted successfully!');
           this.loadUsers();
         },
         error: () => {
-          this.toast.error('Delete failed');
+          this.toast.error('Failed to delete user');
           this.loader.hide();
         }
       });
     });
   }
 
-  // ✅ open access modal
+  // Open modal for a specific user
   onView(user: any) {
     this.selectedUser = user;
     this.modalVisible = true;
     this.modalLoading = true;
-    this.allProducts  = [];
-    this.loadClientProducts();
+
+    this.applyUserAccessToProducts(user);
+  }
+
+  // Match user's products array with allProducts and set has_access correctly
+  private applyUserAccessToProducts(user: any) {
+    const userProducts = user?.products ?? [];   // This is the array coming in user response
+
+    this.allProducts.forEach(product => {
+      // Find matching product from user's access list
+      const userProduct = userProducts.find((up: any) => up.product_id === product.id);
+
+      // Set has_access from user's data (default false if not found)
+      product.has_access = userProduct?.has_access ?? false;
+    });
+
+    this.modalLoading = false;
+    this.cdr.detectChanges();
   }
 
   closeModal() {
-    this.modalVisible  = false;
-    this.selectedUser  = null;
-    this.allProducts   = [];
+    this.modalVisible = false;
+    this.selectedUser = null;
+    this.modalLoading = false;
+    this.savingAccess = false;
+    this.cdr.detectChanges();
   }
 
-  // ✅ load all client products
+  // ── Load all client products (once) ────────────────
   loadClientProducts() {
     const clientId = this.company?.tenant_id ?? 0;
+
     this.api.get(ENDPOINTS.clientProducts.getByClient(clientId)).subscribe({
       next: (res: any) => {
         const products = res?.data?.products ?? [];
-        // ✅ add has_access flag to each product
         this.allProducts = products.map((p: any) => ({
           ...p,
-          has_access: false,  // default unchecked
+          has_access: false
         }));
-        this.modalLoading = false;
         this.cdr.detectChanges();
       },
-      error: () => {
-        this.toast.error('Failed to load products');
-        this.modalLoading = false;
-        this.modalVisible = false;
-      }
+      error: () => this.toast.error('Failed to load products')
     });
   }
 
-  // ✅ select all
+  // ── Select All ─────────────────────────────────────
   get allSelected(): boolean {
     return this.allProducts.length > 0 &&
-           this.allProducts.every(p => p.has_access);
+      this.allProducts.every(p => p.has_access);
   }
 
   toggleAll(checked: boolean) {
@@ -232,50 +163,49 @@ export class UsersList implements OnInit {
     product.has_access = checked;
   }
 
-  // ✅ save access
+  get hasAnySelected(): boolean {
+    return this.allProducts.some(p => p.has_access);
+  }
+
+  // ── Save Access (Always PUT) ─────────────────────── 
   saveAccess() {
-    if (this.savingAccess) return;
+    if (this.savingAccess || !this.selectedUser) return;
+
+    // ✅ disable if nothing selected
+    // const hasAnySelected = this.allProducts.some(p => p.has_access);
+    // if (!hasAnySelected) {
+    //   this.toast.error('Please select at least one product');
+    //   return;
+    // }
+
     this.savingAccess = true;
+    this.loader.show();
 
     const clientId = this.company?.tenant_id ?? 0;
+    const userId = this.selectedUser.id;
 
-    const payload = {
-      user_id:    this.selectedUser.id,
-      product_id: this.allProducts.map(p => ({
-        product_id:   p.id,
-        has_access:   p.has_access,
-        access_level: 'view',
-        expires_at:   null,
-      }))
-    };
-
-    // ✅ use POST for grant, PUT for update
-    // backend uses same structure — confirm with backend which to use
-    this.api.post(
-      ENDPOINTS.clientProducts.grantAccess(clientId),
-      payload
+    const product_access_items = this.allProducts.map(p => ({
+      product_id: p.id,
+      has_access: p.has_access,
+      access_level: 'view',
+      expires_at: p.has_access ? null : undefined
+    }));
+    this.api.put(ENDPOINTS.clientProducts.manageUserProductAccess(clientId, userId),
+      { product_access_items }
     ).subscribe({
       next: () => {
-        this.toast.success('Access updated successfully!');
         this.savingAccess = false;
-        this.closeModal();
+        this.loader.hide();
+        this.toast.success('Product access updated successfully!');
+        this.closeModal();      
+        this.loadUsers();        // ✅ refresh user list
+        this.cdr.detectChanges();
       },
-      error: (e: any) => {
-        // ✅ if already exists try PUT
-        this.api.put(
-          ENDPOINTS.clientProducts.updateAccess(clientId),
-          payload
-        ).subscribe({
-          next: () => {
-            this.toast.success('Access updated successfully!');
-            this.savingAccess = false;
-            this.closeModal();
-          },
-          error: (e2: any) => {
-            this.toast.error(e2?.error?.message ?? 'Failed to save access');
-            this.savingAccess = false;
-          }
-        });
+      error: (err: any) => {
+        this.toast.error(err?.error?.message || 'Failed to save access');
+        this.savingAccess = false;
+        this.loader.hide();
+        this.cdr.detectChanges();
       }
     });
   }

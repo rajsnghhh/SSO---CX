@@ -2,6 +2,7 @@
 import { Component, signal, inject, OnInit } from '@angular/core';
 import { RouterLink, RouterLinkActive, Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs';
+import { AuthService } from '../../core/auth/auth.service';
 
 export interface MenuItem {
   label: string;
@@ -24,9 +25,12 @@ export interface MenuGroup {
 })
 export class SidebarComponent implements OnInit {
   private router = inject(Router);
+  private auth = inject(AuthService);
 
   open = signal(true);
   settingsOpen = signal(false);
+  user = this.auth.getUser();
+
 
   // ── Top level menu items ──────────────────────────
   menuItems: MenuItem[] = [
@@ -55,8 +59,15 @@ export class SidebarComponent implements OnInit {
   settingsItems: MenuItem[] = [
     // { label: 'General', route: '/settings/general', exact: true },
     // { label: 'Products', route: '/settings/products', exact: false },
-    { label: 'Users', route: '/settings/users', exact: false },
+    { label: 'User-Management', route: '/settings/users', exact: false },
   ];
+
+  getSettingsItems(): MenuItem[] {
+    if (this.user?.is_superuser) {
+      return this.settingsItems;
+    }
+    return [];
+  }
 
   settingsIcon = 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z';
 
@@ -65,6 +76,7 @@ export class SidebarComponent implements OnInit {
     this.router.events.pipe(
       filter(e => e instanceof NavigationEnd)
     ).subscribe((e: any) => this.checkRoute(e.urlAfterRedirects));
+
   }
 
   private checkRoute(url: string) {

@@ -17,7 +17,7 @@
   </div>
 
   <!-- Stats Grid -->
-  <div class="stats-grid">
+  <!-- <div class="stats-grid">
     @for (stat of stats; track stat.label) {
     <div class="stat-card">
       <div class="stat-top">
@@ -71,8 +71,9 @@
       <div class="stat-label">{{ stat.label }}</div>
     </div>
     }
-  </div>
+  </div> -->
 
+  @if (productLists.length>0) {
   <div class="product-dashboard">
 
     <section class="product-wrapper">
@@ -93,12 +94,13 @@
       </div>
     </section>
   </div>
+  }
 
   <!-- Bottom Grid -->
   <div class="dash-bottom">
 
     <!-- Recent Activity -->
-    <div class="dash-card activity-card">
+    <!-- <div class="dash-card activity-card">
       <div class="card-header">
         <h3>Recent Activity</h3>
         <span class="card-badge">Today</span>
@@ -115,10 +117,10 @@
         </div>
         }
       </div>
-    </div>
+    </div> -->
 
     <!-- Top Products -->
-    <div class="dash-card products-card">
+    <!-- <div class="dash-card products-card">
       <div class="card-header">
         <h3>Top Products</h3>
         <span class="card-badge">By Customers</span>
@@ -140,12 +142,11 @@
         </div>
         }
       </div>
-    </div>
+    </div> -->
 
   </div>
 
 </div>
-
 
 
 
