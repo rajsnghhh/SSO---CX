@@ -121,11 +121,11 @@
 
   .btn-cancel-access {
     padding: 9px 18px;
-    border-radius: 8px;
-    border: 1px solid #e5e7eb;
-    background: #fff;
-    color: #374151;
-    font-size: 13px;
+    border-radius: 20px;
+    border: 1px solid #c3c5c9;
+    background: var(--light-100);
+    color: var(--Secondary--txt);
+    font-size: 14px;
     cursor: pointer;
     transition: background 0.15s;
     &:hover { background: #f3f4f6; }
@@ -136,11 +136,11 @@
     align-items: center;
     gap: 8px;
     padding: 9px 20px;
-    border-radius: 8px;
-    background: #2563eb;
-    color: #fff;
+    border-radius: 20px;
+    background: var(--Primary-btn);
+    color: var(--light-100);
     border: none;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     cursor: pointer;
     transition: background 0.15s;
