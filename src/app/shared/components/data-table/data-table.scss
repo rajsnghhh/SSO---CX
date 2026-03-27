@@ -23,9 +23,15 @@
     background: #fff;
     border: 1.5px solid #e5e7eb;
     border-radius: 16px;
-    padding: 7px 12px;
     min-width: 210px;
     transition: all 0.2s;
+      padding: 7px 12px;
+      height: 36px;
+    select {
+      width: 100%;
+      border: none;
+      color: #374151;
+    }
   }
   .dt-search {
     display: flex;
