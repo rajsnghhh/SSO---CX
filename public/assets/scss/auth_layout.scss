@@ -235,6 +235,77 @@
   }
 }
 
+
+.add-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 18px;
+  background: #2563eb;
+  color: #fff;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  background: linear-gradient(to right, var(--Primary-btn-hover) 50%, var(--Primary-btn) 50%);
+  background-size: 200% 100%;
+  background-position: right bottom;
+  transition: all .5s ease-out;
+  height: 36px;
+  &:hover {
+        color: var(--light-100);
+        background-position: left bottom;
+  }
+}
+
+.custom-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 7px 12px;
+    min-width: 160px;
+    height: 36px;
+    transition: all 0.2s;
+
+    &:focus-within {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+    }
+
+    svg {
+      color: #9ca3af;
+      flex-shrink: 0;
+    }
+
+    input {
+      border: none;
+      outline: none;
+      font-size: 13px;
+      color: #111827;
+      background: transparent;
+      width: 100%;
+
+      &::placeholder {
+        color: #9ca3af;
+      }
+    }
+
+    .dt-clear {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #9ca3af;
+      display: flex;
+      padding: 0;
+
+      &:hover {
+        color: #374151;
+      }
+    }
+  }
 // ── Spinner — used in check-email + any submit ────────
 .btn-spinner {
   width: 14px;

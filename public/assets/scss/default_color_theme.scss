@@ -20,10 +20,11 @@
     --logo-bg: #ffffff;
     --external-header: #024ca1;
     --dashboard-btn: #f0565b;
-    --body-bg: #F5EEF8;
+    --body-bg: #F3F4F6;
 
     /* Primary Button Colors Start */
     --Primary-btn: #0070F2;
+    --Primary-btn-hover: #0555af;
 
 
     /* Primary Colors Start */
@@ -33,7 +34,8 @@
     --error-txt: #a31515;
 
     /* --table-head-bg : rgb(91 140 163 / 70%); */
-    --table-head-bg: rgb(255 255 255);
+    --table-head-bg: #F3F4F5;
+    --table-head-txt: #2E3A42;
     --table-line: #D9DEE3;
     --table-body-bg: #f9f9f9;
     --table-body-bg-hover: #f7f7f7;
@@ -88,5 +90,15 @@
     --crm: #185078;
     --vms: #58419C;
     --roll: #001B48;
+
+    --one: #083198;
+    --two: #B7852E;
+    --three: #28196F;
+    --four: #136228;
+    --five: #25316B;
+    --six: #8B1415;
+    --seven: #185078;
+    --eight: #58419C;
+    --nine: #001B48;
 
 }
