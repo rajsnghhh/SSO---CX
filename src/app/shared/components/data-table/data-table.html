@@ -108,7 +108,7 @@
                     <button class="action-btn"
                       [class]="'action-btn action-' + action.type"
                       (click)="handleAction(action, row)">
-                      {{ action.label }}
+                      <i [class]="action.icon"></i><!--  {{ action.label }}  -->
                     </button>
                   }
                 </div>

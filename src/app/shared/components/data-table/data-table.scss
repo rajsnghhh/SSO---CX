@@ -366,3 +366,24 @@ table {
   overflow-y: auto;
   max-height: calc(100vh - 250px); // ✅ responsive — adjusts to screen height
 }
+
+// .action-btn {
+//   border: none;
+//   background: transparent;
+//   cursor: pointer;
+//   padding: 6px;
+//   margin-right: 5px;
+//   font-size: 18px;
+// }
+
+.action-btn i.fa-pencil {
+  color: #3498db;
+}
+
+.action-btn i.fa-trash {
+  color: #e74c3c;
+}
+
+.action-btn i.fa-eye {
+  color: #2ecc71;
+}

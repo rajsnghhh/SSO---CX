@@ -47,11 +47,9 @@ export class UsersList implements OnInit {
   ];
 
   actions: TableAction[] = [
-   
-  { label: 'Edit', type: 'edit', icon: 'fa fa-address-book-o' },
-  { label: 'Delete', type: 'delete', icon: 'fa fa-trash' },
-  { label: 'Access', type: 'view', icon: 'fa fa-eye' }
-
+    { label: 'Edit', type: 'edit', icon: 'fa fa-pencil' },
+    { label: 'Delete', type: 'delete', icon: 'fa fa-trash' },
+    { label: 'Access', type: 'view', icon: 'fa fa-eye' }
   ];
 
   ngOnInit() {
@@ -199,7 +197,7 @@ export class UsersList implements OnInit {
         this.savingAccess = false;
         this.loader.hide();
         this.toast.success('Product access updated successfully!');
-        this.closeModal();      
+        this.closeModal();
         this.loadUsers();        // ✅ refresh user list
         this.cdr.detectChanges();
       },
