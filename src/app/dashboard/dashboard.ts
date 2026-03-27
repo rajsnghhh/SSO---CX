@@ -18,6 +18,7 @@ export class Dashboard implements OnInit {
   private cdr = inject(ChangeDetectorRef);
 
   user = this.auth.getUser();
+  client = this.auth.getCompany();
   productLists: Array<any> = [];
   // ✅ modal state
   modalVisible = false;
@@ -128,7 +129,7 @@ export class Dashboard implements OnInit {
     this.modalLoading = true;
     this.selectedProduct = null;
 
-    const clientId = this.user?.id ?? 0;
+    const clientId = this.client?.tenant_id ?? 0;
     const productId = product.id;
 
     this.api.get(ENDPOINTS.clientProducts.getDetails, {
@@ -152,5 +153,19 @@ export class Dashboard implements OnInit {
   closeModal() {
     this.modalVisible = false;
     this.selectedProduct = null;
+  }
+
+  navigateToProduct(product: any): void {
+    const clientId = this.client?.tenant_id;
+    const productId = product.id;
+    const baseUrl = product.redirect_url;
+
+    const url =
+      `${baseUrl}/auth/sso` +
+      `?client_id=${clientId}` +
+      `&product_id=${productId}`;
+
+    // ✅ Opens in new tab
+    window.open(url, '_blank');
   }
 }

@@ -180,8 +180,10 @@
         </div>
       </div>
 
+
+
       @if (selectedProduct.redirect_url) {
-      <a class="detail-link" [href]="selectedProduct.redirect_url" target="_blank">
+      <a class="detail-link" (click)="navigateToProduct(selectedProduct)">
         Visit Product →
       </a>
       }
