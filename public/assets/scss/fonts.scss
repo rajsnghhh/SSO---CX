@@ -1,20 +1,54 @@
-* {
-    font-family: 'Montserrat', sans-serif !important;
-    box-sizing: border-box;
-}
+@import url('https://fonts.googleapis.com/css?family=Inter');
+@import url('https://fonts.google.com/share?selection.family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900|Lexend:wght@100..900|Montserrat:ital,wght@0,100..900;1,100..900');
+
 
 body {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 14px;
+    font-size: 13px;
     color: #111827;
     margin: 0;
     padding: 0;
-    background: #f9fafb;
+    background: #f9fafb;    
+    font-family: "Inter", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+}
+
+
+
+
+// * {
+//     font-family: "Inter", sans-serif;
+// }
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    /*   */
+    font-family: 'Montserrat', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
 }
- 
-h1,h2,h3,h4,h5,h6,p,span,a,input,button,textarea,select,
-label {
-    font-family: 'Montserrat', sans-serif !important;
+
+
+
+p,
+a,
+th,
+td,
+div {
+    font-family: "Inter", sans-serif;
 }
+
+label,
+input,
+textarea,
+button {
+    font-family: "Inter", sans-serif;
+}
+
+// font-family: "Lexend", sans-serif;

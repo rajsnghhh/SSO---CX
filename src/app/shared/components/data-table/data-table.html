@@ -1,7 +1,7 @@
-<div class="dt">
+<div class="dt maincard">
 
   <!-- Top Bar -->
-  @if (searchable) {
+  <!-- @if (searchable) {
     <div class="dt-topbar">
       <div class="dt-search">
         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -25,7 +25,7 @@
         }
       </div>
     </div>
-  }
+  } -->
 
   <!-- Table -->
   <div class="dt-scroll">
@@ -95,7 +95,7 @@
                     <span class="cell-date">{{ formatDate(getCellValue(row, col.key)) }}</span>
                   }
                   @default {
-                    <span class="cell-text">{{ getCellValue(row, col.key) ?? '—' }}</span>
+                    <span class="cell-text"><span></span>{{ getCellValue(row, col.key) ?? '—' }}</span>
                   }
                 }
               </td>
