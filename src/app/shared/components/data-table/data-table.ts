@@ -8,12 +8,10 @@ export interface TableColumn {
   sortable?: boolean;
 }
 
-export interface TableAction {  
+export interface TableAction {
   label: string;
-  // type: string;
-  icon?: string;
-
   type: 'edit' | 'delete' | 'view';
+  icon?: string;
 }
 
 @Component({
@@ -27,7 +25,7 @@ export class DataTable implements OnChanges {
   @Input() data: any[] = [];
   @Input() actions: TableAction[] = [];
   @Input() pageSize = 10;
-  @Input() searchable = true; 
+  @Input() searchable = true;
 
   @Output() onEdit = new EventEmitter<any>();
   @Output() onDelete = new EventEmitter<any>();
@@ -70,7 +68,7 @@ export class DataTable implements OnChanges {
 
     return result;
   });
-  
+
   paginated = computed(() => {
     const start = (this.currentPage() - 1) * this.pageSize;
     return this.filtered().slice(start, start + this.pageSize);
@@ -111,7 +109,7 @@ export class DataTable implements OnChanges {
   }
 
   hideImage(event: any) {
-  event.target.style.display = 'none';
-}
+    event.target.style.display = 'none';
+  }
 
 }
