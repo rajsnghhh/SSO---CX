@@ -10,21 +10,32 @@
 .dt-topbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding: 0 5px 10px 0;
   border-bottom: none;
   /* background: #fafafa; */
   /* gap: 12px;*/
 
+  .dt-input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 7px 12px;
+    min-width: 210px;
+    transition: all 0.2s;
+  }
   .dt-search {
     display: flex;
     align-items: center;
     gap: 8px;
     background: #fff;
     border: 1.5px solid #e5e7eb;
-    border-radius: 8px;
+    border-radius: 16px;
     padding: 7px 12px;
-    min-width: 260px;
+    min-width: 210px;
     transition: all 0.2s;
 
     &:focus-within {
@@ -275,6 +286,7 @@ table {
   line-height: 1.5;
 }
 
+
 // ── Actions ──────────────────────────────────────────
 .action-group {
   display: flex;
@@ -284,7 +296,7 @@ table {
 }
 
 .action-btn {
-  padding: 5px 12px;
+  padding: 3px 5px;
   border-radius: 6px;
   border: none;
   font-size: 12px;
@@ -294,31 +306,34 @@ table {
   opacity: 0.85;
 
   &.action-view {
-    background: #f0fdf4;
-    color: #16a34a;
+    background: #ffffff00;
+    color: #000000;
+    // border: 1px solid #bbb;
 
     &:hover {
-      background: #dcfce7;
+      background: #fff;
       opacity: 1;
     }
   }
 
   &.action-edit {
-    background: #eff6ff;
-    color: #2563eb;
+    background: #ffffff00;
+    color: #000000;
+    // border: 1px solid #bbb;
 
     &:hover {
-      background: #dbeafe;
+      background: #fff;
       opacity: 1;
     }
   }
 
   &.action-delete {
-    background: #fef2f2;
-    color: #dc2626;
+    background: #ffffff00;
+    color: #000000;
+    // border: 1px solid #bbb;
 
     &:hover {
-      background: #fee2e2;
+      background: #fff;
       opacity: 1;
     }
   }
@@ -377,13 +392,16 @@ table {
 // }
 
 .action-btn i.fa-pencil {
-  color: #3498db;
+  color: var(--Primary-txt-dark);
+  // color: var(--dark-70);
 }
 
 .action-btn i.fa-trash {
-  color: #e74c3c;
+  color: var(--error-txt);
+  // color: var(--dark-70);
 }
 
 .action-btn i.fa-eye {
-  color: #2ecc71;
+  color: var(--view-txt);
+  // color: var(--dark-70);
 }
