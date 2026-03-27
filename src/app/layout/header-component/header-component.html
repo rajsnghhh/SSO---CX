@@ -35,8 +35,8 @@
       <div class="dropdown-header">
         <div class="avatar-lg">{{ user?.first_name?.charAt(0) | uppercase }}</div>
         <div>
-          <p class="d-name">{{ user?.full_name }}</p>
-          <p class="d-email">{{ user?.email }}</p>
+          <p class="d-name" title="{{ user?.full_name }}">{{ user?.full_name }}</p>
+          <p class="d-email" title="{{ user?.email }}">{{ user?.email }}</p>
         </div>
       </div>
 
