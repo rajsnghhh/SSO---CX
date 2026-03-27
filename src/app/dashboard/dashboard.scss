@@ -366,6 +366,8 @@
       font-size: 16px;
       color: var(--dark-100);
       font-family: 'Montserrat', sans-serif;
+      margin: 5px 0 20px;
+      font-weight: 500;
     }
 
     .product-grid {
@@ -432,7 +434,7 @@
           background-color: transparent;
         }
       }
-      
+
       .title {
         font-size: 15px;
         font-weight: bold;
@@ -455,7 +457,7 @@
         width: 50px;
         height: 50px;
         background: rgba(97, 97, 97, 0.911);
-        border-radius: 18px;
+        border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
