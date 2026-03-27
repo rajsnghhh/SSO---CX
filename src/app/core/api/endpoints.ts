@@ -36,9 +36,12 @@ export const ENDPOINTS = {
     getByClient: (clientId: number) => `api/client/product/get-client-products/${clientId}`,
     getDetails: `api/client/product/get-product-details`,
     manageUserProductAccess: (clientId: number, userId: number) => `api/client/product/manage-user-product-access/${clientId}/${userId}`,
+    authorize: `api/client/oauth/authorize`
   },
 
   userProducts: {
-    getByUser: (userId: number) => `api/client/product/user-product-access/${userId}`
+    getByUser: (userId: number) => `api/client/product/user-product-access/${userId}`,
+
   }
 }; 
+
