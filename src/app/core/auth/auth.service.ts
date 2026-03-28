@@ -35,7 +35,7 @@ export class AuthService {
 
     const company = this.store.getCompany(); // ✅ read from cookie
 
-    return this.api.post(ENDPOINTS.auth.login, {
+    return this.api.postWithCredentials(ENDPOINTS.auth.login, {
       username: data.username,
       password: data.password,
       // tenant_id: company?.tenant_id ?? null, // ✅ attach tenant_id

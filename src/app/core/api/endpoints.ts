@@ -7,7 +7,8 @@ export const ENDPOINTS = {
     forgotPassword: 'api/client/auth/forgot-password',
     changePassword: 'api/client/auth/change_password',
     verifyMfa: 'api/client/auth/verify-mfa',
-    resendOtp: '/api/client/auth/resend-otp'
+    resendOtp: 'api/client/auth/resend-otp',
+    authorize: 'api/client/oauth/authorize'
   },
 
   products: {
@@ -35,13 +36,11 @@ export const ENDPOINTS = {
   clientProducts: {
     getByClient: (clientId: number) => `api/client/product/get-client-products/${clientId}`,
     getDetails: `api/client/product/get-product-details`,
-    manageUserProductAccess: (clientId: number, userId: number) => `api/client/product/manage-user-product-access/${clientId}/${userId}`,
-    authorize: `api/client/oauth/authorize`
+    manageUserProductAccess: (clientId: number, userId: number) => `api/client/product/manage-user-product-access/${clientId}/${userId}`
   },
 
   userProducts: {
     getByUser: (userId: number) => `api/client/product/user-product-access/${userId}`,
-
   }
-}; 
+};
 

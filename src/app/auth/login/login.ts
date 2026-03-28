@@ -1,11 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { ToasterService } from '../../shared/services/toaster.service';
 import { LoaderService } from '../../shared/services/loader.service';
-import { maxLength } from '@angular/forms/signals';
-import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-login',
@@ -20,7 +18,6 @@ export class Login {
   private router = inject(Router);
   private toast = inject(ToasterService)
   private loader = inject(LoaderService);
-  private http = inject(HttpClient)
 
   // Use signals instead of plain variables 
   loading = signal(false);
@@ -44,8 +41,6 @@ export class Login {
 
     this.auth.login(dto).subscribe({
       next: (res: any) => {
-        // this.toast.success('Login successful!');
-        // this.redirect();
         if (res.user?.is_mfa_enabled) {
           // ✅ MFA required — go to OTP page
           this.toast.success('OTP sent to your email!');
@@ -54,35 +49,23 @@ export class Login {
           // ✅ No MFA — go to dashboard directly
           this.toast.success('Login successful!');
           this.router.navigate(['/dashboard']);
-
-
-          const oauthUrl = `https://sftwh-api.shyamfuture.in/api/client/oauth/authorize?client_id=1&product_id=4&redirect_url=http://tenant1-dev.localhost:5200/auth/callback&code_challenge=VXXgjziGrKxpTT4nANmRUMzTxWnKX1Xs6p26rPfMHSg&code_challenge_method=S256`;
-
-          this.http.get(oauthUrl).subscribe({
-            next: (oauthRes: any) => {
-              console.log("OAuth Response:", oauthRes);
-            }
-            });
-          }
-        },
-        error: (e) => {
-          this.errorMsg.set(e?.error?.message ?? 'Login failed');
-          this.toast.error(this.errorMsg());
-          this.loading.set(false);
-          this.loader.hide();
-        },
-          complete: () => {
-            this.loading.set(false);
-            this.loader.hide();
-          }
-      });
+        }
+      },
+      error: (e: any) => {
+        this.errorMsg.set(e?.error?.message ?? 'Login failed');
+        this.toast.error(this.errorMsg());
+        this.loading.set(false);
+        this.loader.hide();
+      },
+      complete: () => {
+        this.loading.set(false);
+        this.loader.hide();
+      }
+    });
   }
 
   showPassword = signal(false);
   togglePassword() {
     this.showPassword.set(!this.showPassword());
-  }
-  private redirect() {
-    this.router.navigate(['/dashboard']);
   }
 }

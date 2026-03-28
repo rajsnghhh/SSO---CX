@@ -4,6 +4,8 @@ import { ApiService } from '../core/api/api.service';
 import { ENDPOINTS } from '../core/api/endpoints';
 import { Modal } from '../shared/components/modal/modal';
 import { ToasterService } from '../shared/services/toaster.service';
+import { OauthService, ProductLaunchParams } from '../core/auth/oauth.service';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-dashboard',
@@ -16,6 +18,8 @@ export class Dashboard implements OnInit {
   private api = inject(ApiService);
   private toast = inject(ToasterService);
   private cdr = inject(ChangeDetectorRef);
+  private oauth = inject(OauthService);
+
 
   user = this.auth.getUser();
   client = this.auth.getCompany();
@@ -155,17 +159,28 @@ export class Dashboard implements OnInit {
     this.selectedProduct = null;
   }
 
-  navigateToProduct(product: any): void {
-    const clientId = this.client?.tenant_id;
-    const productId = product.id;
-    const baseUrl = product.redirect_url;
+  navigateToProduct(product: any) {
+    if (!this.selectedProduct || !product) {
+      this.toast.error('Product information not available');
+      return;
+    }
 
-    const url =
-      `${baseUrl}/auth/sso` +
-      `?client_id=${clientId}` +
-      `&product_id=${productId}`;
+    const launchParams: ProductLaunchParams = {
+      client_id: this.client?.tenant_id,
+      product_id: product.id,
+      redirect_url: product.redirect_url
+    };
 
-    // ✅ Opens in new tab
-    window.open(url, '_blank');
+    this.oauth.launchProduct(launchParams).subscribe({
+      next: () => {
+        // Optional: Close modal after launching
+        // this.modalVisible = false;
+      },
+      error: (err: any) => {
+        console.error('Launch failed', err);
+        this.toast.error('Failed to launch product. Please try again.');
+      }
+    });
+
   }
 }
