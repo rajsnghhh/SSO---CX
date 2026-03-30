@@ -56,14 +56,48 @@ export class OauthService {
     );
   }
 
+
+  // private redirectToProduct(authCode: string, verifier: string, redirectUrl: string): void {
+  //   try {
+  //     const url = new URL(redirectUrl);
+
+  //     url.searchParams.set('auth_code', authCode);
+  //     url.searchParams.set('code_verifier', verifier);   
+
+  //     console.log('Opening product with callback URL:', url.toString());
+
+  //     window.open(url.toString(), '_blank');
+  //   } catch (error) {
+  //     console.error('Failed to open product in new tab:', error);
+  //   }
+  // }
+
   private redirectToProduct(authCode: string, verifier: string, redirectUrl: string): void {
     try {
-      const url = new URL(redirectUrl);
-      url.searchParams.set('auth_code', authCode);
-      url.searchParams.set('verifier', verifier);
-      window.open(url.toString(), '_blank');
+      let finalUrl: string;
+
+      // If redirectUrl already contains hash, use it properly
+      if (redirectUrl.includes('#')) {
+        const url = new URL(redirectUrl);
+        url.searchParams.set('auth_code', authCode);
+        url.searchParams.set('code_verifier', verifier);
+        finalUrl = url.toString();
+      }
+      else {
+        // No hash present → manually construct with hash + query params after #
+        const base = new URL(redirectUrl);
+        const callbackPath = '/auth/sso-callback';
+
+        // Build the full hashed URL with query params AFTER the hash
+        finalUrl = `${base.origin}/#${callbackPath}?auth_code=${encodeURIComponent(authCode)}&code_verifier=${encodeURIComponent(verifier)}`;
+      }
+
+      console.log('✅ Final Callback URL being opened:', finalUrl);
+
+      window.open(finalUrl, '_blank');
     } catch (error) {
       console.error('Failed to open product in new tab:', error);
     }
   }
+
 }

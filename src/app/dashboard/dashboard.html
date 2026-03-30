@@ -80,13 +80,31 @@
       <h2>Subscribed Products</h2>
       <div class="product-grid">
         @for (product of productLists; track product.id) {
-        <div class="card" (click)="openProductDetails(product)">
-          <div class="icon">
+        <div class="card">
+          <!-- <div class="icon">
             @if (product.product_logo) {
             <img [src]="product.product_logo" [alt]="product.product_name"
               (error)="$any($event.target).style.display='none'" />
             }
+          </div> -->
+
+          <div style="display:flex; justify-content:space-between;">
+
+            <!-- Logo -->
+            <div class="icon" (click)="openProductDetails(product)">
+              @if (product.product_logo) {
+              <img [src]="product.product_logo" [alt]="product.product_name"
+                (error)="$any($event.target).style.display='none'" />
+              }
+            </div>
+
+            <!-- Arrow -->
+            <div class="arrow-btn" (click)="navigateToProduct(product)">
+              <i class="fa-solid fa-arrow-trend-up"></i>
+            </div>
+
           </div>
+
           <div class="title">{{ product.product_name }}</div>
           <div class="desc">{{ product.description }}</div>
         </div>

@@ -5,7 +5,6 @@ import { ENDPOINTS } from '../core/api/endpoints';
 import { Modal } from '../shared/components/modal/modal';
 import { ToasterService } from '../shared/services/toaster.service';
 import { OauthService, ProductLaunchParams } from '../core/auth/oauth.service';
-import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-dashboard',
@@ -160,7 +159,7 @@ export class Dashboard implements OnInit {
   }
 
   navigateToProduct(product: any) {
-    if (!this.selectedProduct || !product) {
+    if (!product) {
       this.toast.error('Product information not available');
       return;
     }
@@ -168,7 +167,7 @@ export class Dashboard implements OnInit {
     const launchParams: ProductLaunchParams = {
       client_id: this.client?.tenant_id,
       product_id: product.id,
-      redirect_url: product.redirect_url
+      redirect_url: product.permission_redirect_url ?? product.redirect_url
     };
 
     this.oauth.launchProduct(launchParams).subscribe({
