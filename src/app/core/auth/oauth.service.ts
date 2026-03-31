@@ -3,6 +3,7 @@ import { generatePKCE } from './pkce.util';
 import { ENDPOINTS } from '../../core/api/endpoints';
 import { ApiService } from '../api/api.service';
 import { Observable, from, switchMap, map, tap } from 'rxjs';
+import { AuthService } from './auth.service';
 
 export interface ProductLaunchParams {
   client_id: string | number;
@@ -25,6 +26,8 @@ export interface AuthorizeResponse {
 export class OauthService {
 
   private api = inject(ApiService);
+  private auth = inject(AuthService);
+
 
   launchProduct(params: ProductLaunchParams): Observable<void> {
     return from(generatePKCE()).pipe(
@@ -32,6 +35,7 @@ export class OauthService {
 
         // Build query params for GET request
         const queryParams = {
+          session_id: this.auth.getSession(),
           client_id: String(params.client_id),
           product_id: String(params.product_id),
           redirect_url: params.redirect_url,

@@ -170,6 +170,7 @@ export class Dashboard implements OnInit {
       redirect_url: product.permission_redirect_url ?? product.redirect_url
     };
 
+
     this.oauth.launchProduct(launchParams).subscribe({
       next: () => {
         // Optional: Close modal after launching

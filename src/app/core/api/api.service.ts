@@ -19,7 +19,7 @@ export class ApiService {
   getWithCredentials<T>(url: string, params?: any) {
     return this.http.get<T>(this.buildUrl(url), {
       params,
-      withCredentials: true
+      // withCredentials: true
     });
   }
 
@@ -30,7 +30,7 @@ export class ApiService {
   postWithCredentials<T>(url: string, body?: any, options?: any) {
     return this.http.post<T>(this.buildUrl(url), body, {
       ...options,
-      withCredentials: true
+      // withCredentials: true
     });
   }
 

@@ -117,6 +117,7 @@ export class AuthService {
   }
 
   getUser() { return this.store.getUser(); }
+  getSession() { return this.store.getSessionId(); }
   getCompany() { return this.store.getCompany(); }
 
   // ─── TIMER ───────────────────────────────────────────
@@ -149,7 +150,7 @@ export class AuthService {
         ? decoded.exp * 1000
         : Date.now() + 3600 * 1000;
     }
-    this.store.set(res.access_token, expMs);
+    this.store.set(res.access_token, expMs, res.session?.session_id);
     if (res.refresh_token) this.store.setRefreshToken(res.refresh_token);
     if (res.user) this.store.setUser(res.user);
   }

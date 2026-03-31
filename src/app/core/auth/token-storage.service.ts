@@ -6,6 +6,7 @@ const REFRESH_TOKEN_KEY = 'refresh_token';
 const USER_KEY = 'auth_user';
 const MFA_USER_KEY = 'mfa_pending_user';
 const COMPANY_COOKIE = 'company_name';
+const SESSION_ID_KEY = 'session_id';
 
 
 @Injectable({ providedIn: 'root' })
@@ -20,14 +21,20 @@ export class TokenStorage {
     return this.useSession ? sessionStorage : localStorage;
   }
 
-  set(token: string, expiryMs: number) {
+  set(token: string, expiryMs: number, session_id: any) {
     this.storage.setItem(TOKEN_KEY, token);
     this.storage.setItem(EXPIRY_KEY, expiryMs.toString());
+    this.storage.setItem(SESSION_ID_KEY, session_id);
   }
 
   getToken(): string | null {
     return localStorage.getItem(TOKEN_KEY)
       || sessionStorage.getItem(TOKEN_KEY);
+  }
+
+  getSessionId(): string | null {
+    return localStorage.getItem(SESSION_ID_KEY)
+      || sessionStorage.getItem(SESSION_ID_KEY);
   }
 
   setRefreshToken(token: string) {
@@ -75,11 +82,11 @@ export class TokenStorage {
   // ✅ called after verify-company success
   setCompany(data: any) {
     const value = JSON.stringify({
-      tenant_id:   data.tenant_id,
+      tenant_id: data.tenant_id,
       tenant_name: data.tenant_name,
-      is_active:   data.is_active,
-      is_trial:    data.is_trial,
-      is_paid:     data.is_paid,
+      is_active: data.is_active,
+      is_trial: data.is_trial,
+      is_paid: data.is_paid,
     });
     const expires = new Date();
     expires.setDate(expires.getDate() + 30);   // ✅ 30 days
@@ -102,9 +109,9 @@ export class TokenStorage {
   clearCompany() {
     document.cookie = `${COMPANY_COOKIE}=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;`;
   }
-  
+
   clear() {
-    [TOKEN_KEY, EXPIRY_KEY, REFRESH_TOKEN_KEY, USER_KEY].forEach(key => {
+    [TOKEN_KEY, EXPIRY_KEY, REFRESH_TOKEN_KEY, USER_KEY, SESSION_ID_KEY].forEach(key => {
       localStorage.removeItem(key);
       sessionStorage.removeItem(key);
     });
