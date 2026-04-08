@@ -49,7 +49,7 @@ export class UsersList implements OnInit {
   actions: TableAction[] = [
     { label: 'Edit', type: 'edit', icon: 'fa fa-pencil' },
     { label: 'Delete', type: 'delete', icon: 'fa fa-trash' },
-    { label: 'Access', type: 'view', icon: 'fa fa-eye' }
+    { label: 'Manage Product Access', type: 'view', icon: 'fa fa-sliders' }
   ];
 
   ngOnInit() {

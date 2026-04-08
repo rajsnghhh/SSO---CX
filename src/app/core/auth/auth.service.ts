@@ -82,12 +82,23 @@ export class AuthService {
   }
 
   // ─── LOGOUT ──────────────────────────────────────────
-  logout() {
-    this.api.post(ENDPOINTS.auth.logout, {}).subscribe({
-      next: () => this.clearSession(),
-      error: () => this.clearSession(),
-    });
-  }
+  // logout() {
+  //   this.api.post(ENDPOINTS.auth.logout, {}).subscribe({
+  //     next: () => this.clearSession(),
+  //     error: () => this.clearSession(),
+  //   });
+  // }
+
+  logout(logoutAllApps = true) {
+  this.api.post(
+    ENDPOINTS.auth.logout,
+    {},
+    { logout_all_apps: logoutAllApps }
+  ).subscribe({
+    next: () => this.clearSession(),
+    error: () => this.clearSession(),
+  });
+}
 
   // ─── CLEAR SESSION ───────────────────────────────────
   // ✅ navigates to /auth/login NOT /auth/verify-company

@@ -30,6 +30,7 @@ export class DataTable implements OnChanges {
   @Output() onEdit = new EventEmitter<any>();
   @Output() onDelete = new EventEmitter<any>();
   @Output() onView = new EventEmitter<any>();
+  @Output() onToggle = new EventEmitter<any>();
 
   search = signal('');
   currentPage = signal(1);
@@ -94,7 +95,7 @@ export class DataTable implements OnChanges {
   handleAction(action: TableAction, row: any) {
     if (action.type === 'edit') this.onEdit.emit(row);
     if (action.type === 'delete') this.onDelete.emit(row);
-    if (action.type === 'view') this.onView.emit(row);
+    if (action.type === 'view') this.onView.emit(row); 
   }
 
   getCellValue(row: any, key: string): any {
@@ -110,6 +111,26 @@ export class DataTable implements OnChanges {
 
   hideImage(event: any) {
     event.target.style.display = 'none';
+  }
+
+  getActionTooltip(action: TableAction, row: any): string {
+    switch (action.type) {
+      case 'edit':
+        return 'Edit';
+
+      case 'delete':
+        return 'Delete';
+
+      case 'view':
+        // ✅ Special case for subscription
+        if (action.label === 'Manage Product Access') {
+          return 'Manage Product Access';
+        }
+        return 'View details'; 
+
+      default:
+        return '';
+    }
   }
 
 }

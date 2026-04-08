@@ -1,30 +1,8 @@
 <div class="dt maincard">
 
   <!-- Top Bar -->
-  @if (searchable) {
+  <!-- @if (searchable) {
     <div class="dt-topbar">
-      <div class="dt-meta">
-        @if (search()) {
-          <span class="dt-filtered">{{ filtered().length }} result{{ filtered().length !== 1 ? 's' : '' }} found</span>
-        } @else {
-          <span>{{ data.length }} total record{{ data.length !== 1 ? 's' : '' }}</span>
-        }
-      </div>
-       <!-- <div class="dt-input me-2">
-        <select>
-          <option>Product 1</option>
-        </select>
-      </div>
-      <div class="dt-input me-2">
-        <select>
-          <option>Plan Name</option>
-        </select>
-      </div>
-      <div class="dt-input me-2">
-        <select>
-          <option>Create Date</option>
-        </select>
-      </div> -->
       <div class="dt-search">
         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
@@ -39,8 +17,15 @@
           </button>
         }
       </div>
+      <div class="dt-meta">
+        @if (search()) {
+          <span class="dt-filtered">{{ filtered().length }} result{{ filtered().length !== 1 ? 's' : '' }} found</span>
+        } @else {
+          <span>{{ data.length }} total record{{ data.length !== 1 ? 's' : '' }}</span>
+        }
+      </div>
     </div>
-  }
+  } -->
 
   <!-- Table -->
   <div class="dt-scroll">
@@ -49,117 +34,156 @@
         <tr>
           <th class="th-num">#</th>
           @for (col of columns; track col.key) {
-            <th [class.th-sortable]="col.sortable"
-                [class.th-sorted]="sortKey() === col.key"
-                (click)="setSort(col.key, col.sortable)">
-              <span class="th-inner">
-                {{ col.label }}
-                @if (col.sortable) {
-                  <span class="th-sort-icon">
-                    @if (sortKey() === col.key && sortAsc()) {
-                      <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4l8 16H4z"/></svg>
-                    } @else if (sortKey() === col.key && !sortAsc()) {
-                      <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20l-8-16h16z"/></svg>
-                    } @else {
-                      <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg>
-                    }
-                  </span>
+          <th [class.th-sortable]="col.sortable" [class.th-sorted]="sortKey() === col.key"
+            (click)="setSort(col.key, col.sortable)">
+            <span class="th-inner">
+              {{ col.label }}
+              @if (col.sortable) {
+              <span class="th-sort-icon">
+                @if (sortKey() === col.key && sortAsc()) {
+                <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 4l8 16H4z" />
+                </svg>
+                } @else if (sortKey() === col.key && !sortAsc()) {
+                <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 20l-8-16h16z" />
+                </svg>
+                } @else {
+                <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2">
+                  <path d="M7 15l5 5 5-5M7 9l5-5 5 5" />
+                </svg>
                 }
               </span>
-            </th>
+              }
+            </span>
+          </th>
           }
           @if (actions.length) {
-            <th class="th-actions">Actions</th>
+          <th class="th-actions">Actions</th>
           }
         </tr>
       </thead>
 
       <tbody>
         @for (row of paginated(); track row.id; let i = $index) {
-          <tr class="dt-row">
-            <td class="td-num">
-              {{ (currentPage() - 1) * pageSize + i + 1 }}
-            </td>
+        <tr class="dt-row">
+          <td class="td-num">
+            {{ (currentPage() - 1) * pageSize + i + 1 }}
+          </td>
 
-            @for (col of columns; track col.key) {
-              <td>
-                @switch (col.type) {
-                  @case ('image') {
-                    <div class="cell-img">
-                      <img [src]="getCellValue(row, col.key)"
-                        (error)="hideImage($event)"  
-                        /><!--  onerror="this.src='assets/img/placeholder.png'"  -->
-                    </div>
-                  }
-                  @case ('link') {
-                    <a [href]="getCellValue(row, col.key)" target="_blank" class="cell-link">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                        <polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
-                      </svg>
-                      {{ getCellValue(row, col.key) }}
-                    </a>
-                  }
-                  @case ('badge') {
-                    <span class="cell-badge" [class.on]="getCellValue(row, col.key)">
-                      <span class="badge-dot"></span>
-                      {{ getCellValue(row, col.key) ? 'Active' : 'Inactive' }}
-                    </span>
-                  }
-                  @case ('date') {
-                    <span class="cell-date">{{ formatDate(getCellValue(row, col.key)) }}</span>
-                  }
-                  @default {
-                    <span class="cell-text"><span></span>{{ getCellValue(row, col.key) ?? '—' }}</span>
-                  }
-                }
-              </td>
+          @for (col of columns; track col.key) {
+          <td>
+            @switch (col.type) {
+            @case ('image') {
+            <div class="cell-img">
+              <img [src]="getCellValue(row, col.key)"
+                (error)="hideImage($event)" /><!--  onerror="this.src='assets/img/placeholder.png'"  -->
+            </div>
             }
+            <!-- @case ('link') {
+            <a [href]="getCellValue(row, col.key)" target="_blank" class="cell-link">
+              <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2.5">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+              {{ getCellValue(row, col.key) }}
+            </a>
+            } -->
 
-            @if (actions.length) {
-              <td class="td-actions">
-                <div class="action-group">
-                  @for (action of actions; track action.type) {
-                    <button class="action-btn"
-                      [class]="'action-btn action-' + action.type"
-                      (click)="handleAction(action, row)">
-                      <i [class]="action.icon"></i><!--  {{ action.label }}  -->
-                    </button>
-                  }
-                </div>
-              </td>
+            @case ('link') {
+  <a
+    class="cell-link"
+    [href]="getCellValue(row, col.key)"
+    target="_blank"
+    rel="noopener noreferrer"
+    [title]="getCellValue(row, col.key)"
+  >
+
+    <!-- ✅ External link icon (never hidden) -->
+    <svg class="link-icon"
+         xmlns="http://www.w3.org/2000/svg"
+         width="12" height="12"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+      <path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/>
+      <polyline points="15 3 21 3 21 9"/>
+      <line x1="10" y1="14" x2="21" y2="3"/>
+    </svg>
+
+    <!-- ✅ Truncated text -->
+    <span class="link-text">
+      {{ getCellValue(row, col.key) }}
+    </span>
+
+  </a>
+}
+
+            @case ('badge') {
+            <span class="cell-badge" [class.on]="getCellValue(row, col.key)">
+              <span class="badge-dot"></span>
+              {{ getCellValue(row, col.key) ? 'Active' : 'Inactive' }}
+            </span>
             }
-          </tr>
+            @case ('date') {
+            <span class="cell-date">{{ formatDate(getCellValue(row, col.key)) }}</span>
+            }
+            @default {
+            <span class="cell-text">{{ getCellValue(row, col.key) ?? '—' }}</span>
+            }
+            }
+          </td>
+          }
+
+          @if (actions.length) {
+          <td class="td-actions">
+            <div class="action-group">
+              @for (action of actions; track action.type) {
+              <button class="action-btn" [class]="'action-btn action-' + action.type"
+                [title]="getActionTooltip(action, row)" (click)="handleAction(action, row)">
+                <i [class]="action.icon"></i>
+                <!--  {{ action.label }}  -->
+ 
+              </button>
+
+              }
+            </div>
+          </td>
+          }
+        </tr>
         } @empty {
-          <tr>
-            <td [attr.colspan]="columns.length + 2" class="dt-empty">
-              <div class="empty-state">
-                <div class="empty-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#d1d5db" stroke-width="1.5">
-                    <ellipse cx="12" cy="5" rx="9" ry="3"/>
-                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
-                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
-                  </svg>
-                </div>
-                <p class="empty-title">No records found</p>
-                <p class="empty-sub">
-                  @if (search()) { Try a different search term }
-                  @else { No data available yet }
-                </p>
+        <tr>
+          <td [attr.colspan]="columns.length + 2" class="dt-empty">
+            <div class="empty-state">
+              <div class="empty-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                  stroke="#d1d5db" stroke-width="1.5">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                </svg>
               </div>
-            </td>
-          </tr>
+              <p class="empty-title">No records found</p>
+              <p class="empty-sub">
+                @if (search()) { Try a different search term }
+                @else { No data available yet }
+              </p>
+            </div>
+          </td>
+        </tr>
         }
       </tbody>
     </table>
   </div>
 
   <!-- Pagination — reusable component -->
-  <app-pagination
-    [totalRecords]="filtered().length"
-    [pageSize]="pageSize"
-    [currentPage]="currentPage()"
-    (pageChange)="onPageChange($event)"
-  />
+  <app-pagination [totalRecords]="filtered().length" [pageSize]="pageSize" [currentPage]="currentPage()"
+    (pageChange)="onPageChange($event)" />
 
 </div>
