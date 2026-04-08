@@ -56,6 +56,17 @@
                 }
               ]
             },
+            "qa": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.qa.ts"
+                }
+              ]
+            },
             "development": {
               "optimization": false,
               "extractLicenses": false,
@@ -69,6 +80,9 @@
           "configurations": {
             "production": {
               "buildTarget": "sft-warehouse-customer:build:production"
+            },
+              "qa": {
+              "buildTarget": "sft-warehouse-customer:build:qa"
             },
             "development": {
               "buildTarget": "sft-warehouse-customer:build:development"
