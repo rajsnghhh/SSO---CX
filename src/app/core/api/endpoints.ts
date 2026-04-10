@@ -2,7 +2,7 @@ export const ENDPOINTS = {
   auth: {
     verifyCompany: 'api/client/auth/verify-company',
     login: 'api/client/auth/login',
-    logout: 'api/client/auth/logout',
+    logout: 'api/client/oauth/logout',
     refresh: 'api/client/auth/refresh-token',
     forgotPassword: 'api/client/auth/forgot-password',
     changePassword: 'api/client/auth/change_password',
