@@ -95,7 +95,14 @@
 
         <div class="form-group">
           <label>Mobile</label>
-          <input class="form-control" formControlName="mobile" placeholder="+91 XXXXX XXXXX"/>
+          <input class="form-control" formControlName="mobile" placeholder="XXXXXXXXXX" maxlength="10" type="tel"
+            (keypress)="onlyNumbers($event)">
+
+          @if (form.controls.mobile.invalid && form.controls.mobile.touched) {
+          <div class="err">
+            Mobile number must be exactly 10 digits (0-9 only)
+          </div>
+          }
         </div>
 
         <div class="form-group">
@@ -104,9 +111,9 @@
             placeholder="alternate@example.com"/>
         </div>
 
-        <div class="form-group">
+          <div class="form-group">
           <label>Date of Birth</label>
-          <input class="form-control" type="date" formControlName="date_of_birth"/>
+          <input class="form-control" type="date" formControlName="date_of_birth" [max]="maxDate" />
         </div>
 
         <div class="form-group full-width">

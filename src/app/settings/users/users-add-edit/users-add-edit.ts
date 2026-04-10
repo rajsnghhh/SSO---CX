@@ -25,6 +25,8 @@ export class UsersAddEdit implements OnInit {
   userId: number | null = null;
 
   genders = ['Male', 'Female', 'Other'];
+  maxDate: string = '';
+
 
   form = this.fb.nonNullable.group({
     username: ['', Validators.required],
@@ -35,7 +37,7 @@ export class UsersAddEdit implements OnInit {
     gender: ['Male', Validators.required],
     email: ['', [Validators.required, Validators.email]],
     alternate_email: [''],
-    mobile: [''],
+    mobile: ['', Validators.pattern('^[0-9]{10}$')],
     address: [''],
     date_of_birth: [''],
     profile_img: [''],
@@ -48,6 +50,13 @@ export class UsersAddEdit implements OnInit {
       this.userId = Number(id);
       this.loadUser();
     }
+    this.setMaxDate();
+  }
+
+  private setMaxDate() {
+    const today = new Date();
+    today.setDate(today.getDate() - 1);        // Yesterday
+    this.maxDate = today.toISOString().split('T')[0];
   }
 
   private loadUser() {
@@ -103,5 +112,12 @@ export class UsersAddEdit implements OnInit {
         this.loader.hide();
       }
     });
+  }
+
+  onlyNumbers(event: KeyboardEvent): void {
+    const charCode = event.key.charCodeAt(0);
+    if (charCode < 48 || charCode > 57) {   // 0-9 only
+      event.preventDefault();
+    }
   }
 }

@@ -28,7 +28,10 @@ export class CustomerAddEdit implements OnInit {
     // ── Company ──────────────────────────────────────
     company_name: ['', Validators.required],
     company_email: ['', [Validators.required, Validators.email]],
-    phone_no: ['', Validators.required],
+    phone_no: ['', [
+      Validators.required,
+      Validators.pattern('^[0-9]{10}$')
+    ]],
     address: ['', Validators.required],
     // ── User ─────────────────────────────────────────
     username: ['', Validators.required],
@@ -38,7 +41,7 @@ export class CustomerAddEdit implements OnInit {
     password: ['', Validators.required],
     gender: ['', Validators.required],
     alternate_email: [''],
-    mobile: [''],
+    mobile: ['', Validators.pattern('^[0-9]{10}$')],
     date_of_birth: [''],
     profile_img: [''],
     tenant_id: [0],
@@ -111,5 +114,12 @@ export class CustomerAddEdit implements OnInit {
         this.loader.hide();
       }
     });
+  }
+
+  onlyNumbers(event: KeyboardEvent): void {
+    const charCode = event.key.charCodeAt(0);
+    if (charCode < 48 || charCode > 57) {   // 0-9 only
+      event.preventDefault();
+    }
   }
 }

@@ -35,7 +35,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       }
 
       // ✅ 401 on normal call — try refresh once
-      if (err.status === 401) {
+      if (err.status === 401 && !isLoginCall) {
         isRefreshing = true;
 
         return auth.refresh().pipe(
