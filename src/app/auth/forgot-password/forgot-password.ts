@@ -40,8 +40,8 @@ export class ForgotPassword {
         this.submitted.set(true);
         this.toast.success('Reset link sent to your email!');
       },
-      error: (e:any) => {
-        this.errorMsg.set(e?.error?.message ?? 'Something went wrong');
+      error: (e: any) => {
+        this.errorMsg.set(e?.error?.detail?.msg ?? 'Something went wrong');
         this.toast.error(this.errorMsg());
         this.loading.set(false);
         this.loader.hide();

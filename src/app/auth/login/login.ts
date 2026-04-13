@@ -52,7 +52,7 @@ export class Login {
         }
       },
       error: (e: any) => {
-        this.errorMsg.set(e?.error?.message ?? 'Login failed');
+        this.errorMsg.set(e?.error?.detail?.message ?? 'Login failed');
         this.toast.error(this.errorMsg());
         this.loading.set(false);
         this.loader.hide();
